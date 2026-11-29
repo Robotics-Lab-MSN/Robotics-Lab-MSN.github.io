@@ -144,8 +144,8 @@ a{color:var(--link);}a:hover{color:var(--ink);}
   .asu-logo-link img{height:36px;}
   .university-strip .theme-toggle{order:2;margin-left:auto;}
   .asu-unit-link{order:3;flex:1 0 100%;border-left:0;padding-left:0;}
-  .asu-unit-college{font-size:9px;}
-  .asu-unit-school{font-size:13px;}
+  .asu-unit-college{font-size:8px;}
+  .asu-unit-school{font-size:11px;}
   .asu-footer-brand{padding:20px 24px;}
   .asu-footer-brand img{height:36px;}
 }
