@@ -89,3 +89,65 @@ a{color:var(--link);}a:hover{color:var(--ink);}
 /* Full-bleed section photos use their containing width, avoiding scrollbar overflow. */
 .section-inner>.section-photo,.home-page #offers>.section-inner>.section-photo,.home-page section[aria-label="Teaching and facilities"]>.section-inner>.section-photo{display:block;width:calc(100% + 2 * var(--page-inset));max-width:none;margin:32px calc(-1 * var(--page-inset));height:min(58vw,700px);max-height:none;object-fit:cover;object-position:50% 42%;}
 @media(max-width:700px){.intro-photo{aspect-ratio:5/4;}.section-inner>.section-photo,.home-page #offers>.section-inner>.section-photo,.home-page section[aria-label="Teaching and facilities"]>.section-inner>.section-photo{height:76vw;margin-top:24px;margin-bottom:24px;}}
+
+/* ============================================================
+   ASU + MSN official identity band (Nov 2026).
+   Praj's request: official ASU and MSN marks plus a link to
+   asu.edu, so the site reads as part of ASU's web presence.
+   - Left: official ASU vertical logo -> https://www.asu.edu
+   - Next: official unit identity (Fulton Schools / MSN)
+           -> https://msn.engineering.asu.edu/
+   The band stays light in BOTH color themes because the
+   official logo artwork is drawn for a light background.
+   ============================================================ */
+.university-strip{
+  background:#ffffff;
+  color:#191919;
+  border-top:4px solid #ffc627;          /* ASU gold */
+  border-bottom:1px solid #e8e8e8;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:8px var(--page-inset,32px);
+  min-height:56px;
+}
+.asu-identity{display:flex;align-items:center;gap:20px;min-width:0;}
+.asu-logo-link{display:flex;align-items:center;flex:none;}
+.asu-logo-link img{display:block;height:46px;width:auto;}
+.asu-unit-link{
+  display:flex;flex-direction:column;justify-content:center;line-height:1.25;
+  text-decoration:none;border-left:1px solid #d0d0d0;padding-left:20px;min-width:0;
+}
+.asu-unit-college{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8c1d40;} /* ASU maroon */
+.asu-unit-school{font-size:15px;font-weight:700;color:#191919;}
+.asu-unit-link:hover .asu-unit-school{color:#8c1d40;}
+.university-strip .theme-toggle{border-left:1px solid #e8e8e8;color:#191919;background:transparent;}
+.university-strip .theme-toggle:hover{background:#f2f1ee;border-color:#e8e8e8;}
+
+/* Footer brand: ASU maroon band with the official white endorsed logo. */
+.asu-footer-brand{
+  background:#8c1d40;                    /* ASU maroon */
+  margin:0 0 28px;padding:24px 28px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.asu-footer-brand img{display:block;height:44px;width:auto;}
+.asu-footer-brand p{margin:0;font-size:12px;line-height:1.6;color:rgba(255,255,255,.85);}
+.asu-footer-brand p a{color:#ffffff;text-decoration:underline;}
+.asu-footer-brand p a:hover{color:#ffc627;}
+
+@media(max-width:700px){
+  .university-strip{padding:6px 24px;gap:12px;min-height:48px;}
+  .asu-identity{gap:12px;}
+  .asu-logo-link img{height:36px;}
+  .asu-unit-link{padding-left:12px;}
+  .asu-unit-college{font-size:9px;}
+  .asu-unit-school{font-size:12px;}
+  .asu-footer-brand{padding:20px 24px;}
+  .asu-footer-brand img{height:36px;}
+}
+@media(max-width:380px){
+  /* Keep the school name; the college line would crowd the logo. */
+  .asu-unit-college{display:none;}
+}
+
+/* Fix: an older mobile rule hides every span inside the strip;
+   the unit link's lines are spans and must stay visible. */
+.university-strip .asu-unit-link span{display:block;}
