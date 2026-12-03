@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+  <!-- Diagram: Tello movement directions. The drone always moves relative to
+       where its camera (front) is pointing. -->
+  <defs>
+    <marker id="aF" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#157347"/>
+    </marker>
+    <marker id="aB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b42318"/>
+    </marker>
+    <marker id="aU" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="aY" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#8c1d40"/>
+    </marker>
+  </defs>
+
+  <text x="320" y="36" fill="#3c2f36" font-size="16" font-weight="700" text-anchor="middle">Movement is relative to the drone's nose (camera)</text>
+
+  <!-- Drone, seen from above -->
+  <g>
+    <rect x="280" y="140" width="80" height="56" rx="12" fill="#2e2028"/>
+    <polygon points="320,124 306,142 334,142" fill="#8c1d40"/>   <!-- nose marker -->
+    <circle cx="262" cy="128" r="15" fill="none" stroke="#62545b" stroke-width="4"/>
+    <circle cx="378" cy="128" r="15" fill="none" stroke="#62545b" stroke-width="4"/>
+    <circle cx="262" cy="208" r="15" fill="none" stroke="#62545b" stroke-width="4"/>
+    <circle cx="378" cy="208" r="15" fill="none" stroke="#62545b" stroke-width="4"/>
+    <text x="320" y="173" fill="#f6f1ee" font-size="12" text-anchor="middle">Tello</text>
+  </g>
+
+  <!-- forward / back -->
+  <line x1="320" y1="116" x2="320" y2="60" stroke="#157347" stroke-width="4" marker-end="url(#aF)"/>
+  <text x="332" y="80" fill="#157347" font-size="13.5" font-weight="700">forward(dist)</text>
+  <line x1="320" y1="204" x2="320" y2="260" stroke="#b42318" stroke-width="4" marker-end="url(#aB)"/>
+  <text x="332" y="248" fill="#b42318" font-size="13.5" font-weight="700">back(dist)</text>
+
+  <!-- left / right -->
+  <line x1="272" y1="168" x2="200" y2="168" stroke="#157347" stroke-width="4" marker-end="url(#aF)"/>
+  <text x="120" y="158" fill="#157347" font-size="13.5" font-weight="700">left(dist)</text>
+  <line x1="368" y1="168" x2="440" y2="168" stroke="#157347" stroke-width="4" marker-end="url(#aF)"/>
+  <text x="452" y="172" fill="#157347" font-size="13.5" font-weight="700">right(dist)</text>
+
+  <!-- up / down -->
+  <line x1="500" y1="250" x2="500" y2="196" stroke="#1d4ed8" stroke-width="4" marker-end="url(#aU)"/>
+  <text x="512" y="220" fill="#1d4ed8" font-size="13.5" font-weight="700">up(dist)</text>
+  <line x1="500" y1="270" x2="500" y2="306" stroke="#1d4ed8" stroke-width="4" marker-end="url(#aU)"/>
+  <text x="512" y="296" fill="#1d4ed8" font-size="13.5" font-weight="700">down(dist)</text>
+  <text x="500" y="180" fill="#62545b" font-size="11.5" text-anchor="middle">(height)</text>
+
+  <!-- yaw -->
+  <path d="M 150 240 a 52 52 0 1 1 34 26" fill="none" stroke="#8c1d40" stroke-width="4" marker-end="url(#aY)"/>
+  <text x="96" y="312" fill="#8c1d40" font-size="13.5" font-weight="700">rotate_cw(angle) / rotate_ccw(angle)</text>
+
+  <text x="320" y="302" fill="#62545b" font-size="12.5" text-anchor="middle">dist is in centimeters (20-500). angle is in degrees (1-360).</text>
+</svg>

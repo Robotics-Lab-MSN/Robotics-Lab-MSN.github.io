@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - MODULE 5 (labs/tello-lab-module-5.html)
+
+  WHAT THIS PAGE IS:
+  Module 5 of the Tello Drone Lab course, copied onto the lab site
+  at Praj's ask (WhatsApp, 2026-12-03: "Add to lab website").
+
+  WHERE THE CONTENT CAME FROM:
+  modules/module-5.html in the public repo RoboX2020/tello-lab
+  (course by Prajval Arora and Sai Srinivas Tatwik Meesala),
+  live at https://tello.prajvalarora.com. Converted 2026-12-03.
+  Only link paths changed; the teaching text is identical.
+
+  HOW TO EDIT:
+  The module text sits inside the <div class="prose"> below.
+  Callout/code/exercise styles live in
+  assets/labs/tello-drone-lab/tello-lab.css.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5: Fly multiple drones - RAS Lab, ASU</title>
+  <meta name="description" content="Two or more drones, one program. You will number your fleet by serial number, take off
+          together, and then give each drone a different move a">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block: module number, title, facts, authors. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; Module 5 of 8 &middot; Intermediate</p>
+        <h1>Fly multiple drones</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+        <p class="tello-meta"><span>~1.5 hours</span><span>FlyTello library</span><span>2+ Tello EDUs</span><span>Station mode (Module 4)</span></p>
+      </header>
+
+      <!-- The module guide itself, from the original course site. -->
+      <div class="prose">
+      <h2 id="objectives">What you will learn</h2>
+      <ul>
+        <li>How the FlyTello library finds and numbers drones on a shared network</li>
+        <li>Fleet-wide commands vs. single-drone commands</li>
+        <li>Synchronized mixed moves with <code>sync_these()</code></li>
+        <li>Why the context manager is your safety net</li>
+      </ul>
+
+      <h2 id="before">Before you start</h2>
+      <ul>
+        <li>Module 4 complete: every drone and your computer join the same router</li>
+        <li>The <code>TelloEduSwarmSearch</code> library files next to your script, with <code>netifaces</code> and <code>netaddr</code> installed</li>
+        <li>Your serial-number table: each drone's serial and the number you want it to have</li>
+        <li>A big clear floor: at least half a meter between parked drones, and no obstacles in the flight area</li>
+      </ul>
+
+      <h2 id="vocab">Key vocabulary</h2>
+      <ul>
+        <li><strong>Swarm</strong> - several drones flown by one program.</li>
+        <li><strong>Tello number</strong> - the drone's position in your serial list: first serial is Tello 1, second is Tello 2.</li>
+        <li><strong>Sync</strong> - waiting until every drone has finished its current move before anything new starts.</li>
+        <li><strong>Context manager</strong> - the <code>with FlyTello(...) as fly:</code> block. It guarantees a landing command if your code crashes.</li>
+      </ul>
+
+      <h2 id="library">How FlyTello thinks</h2>
+      <p>
+        When a <code>FlyTello</code> starts, it scans the local network for drones, asks each one for its
+        serial number, and matches them against your list. The order of <em>your list</em> defines the
+        numbering used everywhere after:
+      </p>
+      <div class="codeblock without-name">
+        <pre><code>my_tellos = ['0TQ3XXXXXXXXXX',  # 1 - Yellow
+             '0TQ3YYYYYYYYYY']  # 2 - Blue</code></pre>
+      </div>
+      <p>
+        From then on, nearly every command accepts <code>tello=</code>: <code>'All'</code> (the default) for the
+        whole fleet, or a number like <code>tello=1</code> for one drone. If a listed serial is missing
+        from the network, the library tells you at startup instead of failing mid-flight.
+      </p>
+
+      <h2 id="first-swarm">First swarm flight</h2>
+      <p>
+        Park both drones facing the same direction, at least half a meter apart. This program takes
+        the fleet up, moves it forward and back as one, and lands:
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">first_swarm.py</div>
+        <pre><code>from fly_tello import FlyTello
+
+my_tellos = ['0TQ3XXXXXXXXXX',  # 1 - Yellow
+             '0TQ3YYYYYYYYYY']  # 2 - Blue
+
+# The "with" block is a safety net: if anything raises an exception inside it,
+# FlyTello lands every drone before exiting.
+with FlyTello(my_tellos) as fly:
+    fly.takeoff()          # both drones take off
+    fly.forward(dist=50)   # both fly forward 50 cm
+    fly.back(dist=50)      # both come back
+    fly.land()             # both land</code></pre>
+      </div>
+
+      <div class="callout check">
+        <span class="callout-title">Checkpoint</span>
+        Both drones lift within a moment of each other, move out and back together, and land.
+        Congratulations - that was a swarm, the smallest one possible.
+      </div>
+
+      <h2 id="sync">Different moves, same moment: <code>sync_these()</code></h2>
+      <p>
+        The interesting swarms are the ones where drones do <em>different</em> things at the <em>same</em>
+        time. Wrap a set of single-drone commands in <code>with fly.sync_these():</code> and the library
+        holds the block until every drone is ready, then releases them together. This routine is
+        adapted from the course's two-drone demo - mirror moves, mirror flips, counter-rotating spins:
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">sync_dance.py</div>
+        <pre><code>from fly_tello import FlyTello
+
+my_tellos = ['0TQ3XXXXXXXXXX',  # 1 - Yellow
+             '0TQ3YYYYYYYYYY']  # 2 - Blue
+
+with FlyTello(my_tellos) as fly:
+    fly.takeoff()
+    fly.forward(dist=50)
+    fly.back(dist=50)
+
+    # Mirror image: drone 1 goes left while drone 2 goes right.
+    # sync_these() makes both moves start at the same moment.
+    with fly.sync_these():
+        fly.left(dist=50, tello=1)
+        fly.right(dist=50, tello=2)
+
+    # Mirror flips: away from each other.
+    with fly.sync_these():
+        fly.flip(direction='right', tello=1)
+        fly.flip(direction='left', tello=2)
+
+    # Counter-rotating full spins.
+    with fly.sync_these():
+        fly.rotate_cw(angle=360, tello=1)
+        fly.rotate_ccw(angle=360, tello=2)
+
+    fly.land()</code></pre>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-title">Why the mirror moves are safe</span>
+        Notice the choreography: drone 1 moves <em>left</em> while drone 2 moves <em>right</em> - they fly
+        <em>apart</em>, not through each other. When you design your own sync block, trace each drone's
+        path on paper first and check the paths never cross.
+      </div>
+
+      <h2 id="safety">Swarm safety</h2>
+      <div class="callout warn">
+        <span class="callout-title">Two drones multiply the risks</span>
+        <ul style="margin: 6px 0 0;">
+          <li>Park drones facing the same direction, at least 0.5 m apart (a meter is better).</li>
+          <li>Plan every <code>sync_these()</code> block on paper: no crossing paths, ever.</li>
+          <li>Flips need battery headroom. One weak battery makes one drone skip a flip while the others flip - plan for the mismatch.</li>
+          <li>Keep one person watching per drone when possible, and everyone outside the flight area.</li>
+        </ul>
+      </div>
+
+      <div class="your-turn" id="yourturn">
+        <h3>Your turn</h3>
+        <ol>
+          <li>Choreograph a 30-second two-drone routine: at least two <code>sync_these()</code> blocks, one fleet-wide move, and a clean landing. Draw every path before flying.</li>
+          <li>Add a third drone. Give it its own move inside one of the sync blocks.</li>
+          <li>Make drone 1 fly a square (Module 3) while drone 2 hovers - then swap. Which library feature makes the swap clean?</li>
+          <li>Deliberately unplug one drone's battery and start the program. How does the library report the missing serial at startup, and why is that better than failing at takeoff?</li>
+        </ol>
+      </div>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="prev" href="tello-lab-module-4.html">Previous: Put the drone on a shared Wi-Fi network</a><a rel="next" href="tello-lab-module-6.html">Next: Swarm coordination &amp; mission-pad search</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>

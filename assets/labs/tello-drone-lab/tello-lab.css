@@ -1,0 +1,100 @@
+/* ======================================================================
+   TELLO DRONE LAB - extra styles for the Tello course pages only
+   (labs/tello-drone-lab.html and labs/tello-lab-module-*.html)
+
+   These classes come from the original course site
+   (tello.prajvalarora.com). Everything sits under ".prose" so nothing
+   here can touch the rest of the lab site. Colors reuse the site
+   variables, so the dark/light theme switch keeps working.
+   ====================================================================== */
+
+/* The small course/track line above a module title. */
+.lab-header .tello-kicker {
+  color: var(--maroon);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+/* Fact chips under a module title: time, hardware, installs. */
+.lab-header .tello-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+}
+.lab-header .tello-meta span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Callout boxes: note (maroon edge), warn (gold), check (green). */
+.prose .callout {
+  border-left: 4px solid var(--maroon);
+  background: var(--card);
+  border-radius: 0 10px 10px 0;
+  padding: 0.9rem 1.1rem;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+}
+.prose .callout.warn  { border-left-color: var(--gold); }
+.prose .callout.check { border-left-color: #2e7d32; }
+.prose .callout-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.prose .callout ul { margin-bottom: 0; }
+
+/* A code sample with its filename bar and a Copy button. */
+.prose .codeblock { position: relative; margin-bottom: 1.25rem; }
+.prose .codeblock .filename {
+  background: var(--soft, #f0e8e9);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 0.3rem 0.9rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.prose .codeblock pre { margin-bottom: 0; }
+.prose .codeblock .filename + pre { border-radius: 0 0 10px 10px; }
+.prose .copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  cursor: pointer;
+}
+.prose .copy-btn:hover { color: var(--maroon); border-color: var(--maroon); }
+.prose .copy-btn.copied { color: #2e7d32; border-color: #2e7d32; }
+
+/* The "Your turn" exercise box at the end of each module. */
+.prose .your-turn {
+  border: 1px dashed var(--maroon);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.prose .your-turn h3 { margin-top: 0; }
+
+/* Diagram frames: center the hand-made SVGs inside the text column. */
+.prose .figure-box { text-align: center; }
+.prose .figure-box img { max-width: 100%; height: auto; }
+.prose figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: -0.75rem 0 1.25rem;
+  text-align: center;
+}

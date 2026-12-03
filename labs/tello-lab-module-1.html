@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - MODULE 1 (labs/tello-lab-module-1.html)
+
+  WHAT THIS PAGE IS:
+  Module 1 of the Tello Drone Lab course, copied onto the lab site
+  at Praj's ask (WhatsApp, 2026-12-03: "Add to lab website").
+
+  WHERE THE CONTENT CAME FROM:
+  modules/module-1.html in the public repo RoboX2020/tello-lab
+  (course by Prajval Arora and Sai Srinivas Tatwik Meesala),
+  live at https://tello.prajvalarora.com. Converted 2026-12-03.
+  Only link paths changed; the teaching text is identical.
+
+  HOW TO EDIT:
+  The module text sits inside the <div class="prose"> below.
+  Callout/code/exercise styles live in
+  assets/labs/tello-drone-lab/tello-lab.css.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1: Meet the Tello EDU &amp; connect to its hotspot - RAS Lab, ASU</title>
+  <meta name="description" content="No flying yet. In this module you power up the drone, learn its parts, and connect
+          your computer to the Wi-Fi network the drone itself creat">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block: module number, title, facts, authors. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; Module 1 of 8 &middot; Basics</p>
+        <h1>Meet the Tello EDU & connect to its hotspot</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+        <p class="tello-meta"><span>~45 min</span><span>No code yet</span><span>Hardware: Tello EDU</span><span>Nothing to install</span></p>
+      </header>
+
+      <!-- The module guide itself, from the original course site. -->
+      <div class="prose">
+      <h2 id="objectives">What you will learn</h2>
+      <ul>
+        <li>The parts of the Tello EDU and what each one does</li>
+        <li>Where to find the drone's serial number (you will need it from Module 4 on)</li>
+        <li>How to connect a computer to the drone's own Wi-Fi hotspot</li>
+        <li>What actually travels between your computer and the drone</li>
+        <li>How to reset the drone back to factory Wi-Fi settings</li>
+      </ul>
+
+      <h2 id="before">Before you start</h2>
+      <ul>
+        <li>A Tello EDU with its battery, and a micro-USB cable + USB charger</li>
+        <li>Any computer with Wi-Fi (Windows, macOS or Linux)</li>
+        <li>Propeller guards attached</li>
+      </ul>
+      <div class="callout note">
+        <span class="callout-title">Tello vs Tello EDU</span>
+        The <em>original Tello</em> and the <em>Tello EDU</em> look identical. Two differences matter for this
+        course: only the EDU can join an external Wi-Fi network (needed for swarming, Module 4), and only
+        the EDU understands mission pads (Module 6). Modules 1-3 and 7 work with either model.
+      </div>
+
+      <h2 id="vocab">Key vocabulary</h2>
+      <ul>
+        <li><strong>Hotspot / access point (AP)</strong> - a Wi-Fi network a device creates for others to join. Out of the box, the Tello <em>is</em> a hotspot.</li>
+        <li><strong>SSID</strong> - a Wi-Fi network's name, like <code>TELLO-5C1A2B</code>.</li>
+        <li><strong>Serial number (SN)</strong> - the drone's unique ID. Used later to tell drones apart in a swarm.</li>
+        <li><strong>SDK</strong> - "software development kit": the documented set of text commands the drone understands.</li>
+        <li><strong>UDP</strong> - the lightweight way the drone and your computer send those commands back and forth.</li>
+      </ul>
+
+      <h2 id="hardware">Meet the hardware</h2>
+      <ol>
+        <li><strong>Battery.</strong> Slides into the back. Charge it in the drone over micro-USB; the status LED blinks blue while charging and goes solid when full.</li>
+        <li><strong>Power button.</strong> On the side. Press once to turn on, press and hold to turn off.</li>
+        <li><strong>Status LED.</strong> On the front. Slow-blinking yellow means "on, waiting for a connection".</li>
+        <li><strong>Camera.</strong> On the nose. Streams video and (on the EDU) reads mission pads.</li>
+        <li><strong>Downward sensors.</strong> Underneath: a small camera and infrared sensor that let the drone hold its position indoors. They need decent light and a floor with some texture or pattern; plain shiny floors confuse them.</li>
+        <li><strong>Propeller guards.</strong> The plastic frames around the props. Leave them on for this entire course.</li>
+        <li><strong>Serial number sticker.</strong> Inside the battery compartment. It looks like <code>0TQ3ABC12DE345</code> (a made-up example). Write yours down now - from Module 4 onward, every script addresses drones by serial number.</li>
+      </ol>
+      <div class="callout check">
+        <span class="callout-title">Checkpoint</span>
+        You have the drone charged, you know where the power button, LED, camera and serial
+        sticker are, and your serial number is written down.
+      </div>
+
+      <h2 id="connect">Connect your computer to the drone's hotspot</h2>
+      <p>
+        Out of the box, a powered-on Tello broadcasts its own Wi-Fi network. That is the link your
+        code will use. Steps:
+      </p>
+      <ol>
+        <li>Put the drone on a flat surface and press the power button. The LED starts blinking yellow.</li>
+        <li>On your computer, open the Wi-Fi network list, exactly as if you were joining home Wi-Fi.</li>
+        <li>Join the network named <code>TELLO-XXXXXX</code> (each drone has its own suffix). No password by default.</li>
+        <li>Stay on this network for Modules 1-3 and Module 7. Your computer will not have internet while connected to the drone - that is normal.</li>
+      </ol>
+
+      <figure>
+        <div class="figure-box">
+          <img src="../assets/labs/tello-drone-lab/figures/diagram-hotspot.svg" alt="Diagram: a laptop connected directly to the Tello's own Wi-Fi network, with command, video and state channels labelled" width="640">
+        </div>
+        <figcaption>Direct mode: your computer joins the drone's own network. One drone at a time.</figcaption>
+      </figure>
+
+      <h2 id="how">How the control link works</h2>
+      <p>
+        When your computer is on the Tello's network, the drone is reachable at the fixed address
+        <code>192.168.10.1</code>. Your code talks to it with short text commands over UDP:
+      </p>
+      <table>
+        <tr><th>Channel</th><th>Direction</th><th>Carries</th></tr>
+        <tr><td>Port <code>8889</code></td><td>computer -&gt; drone</td><td>Commands: <code>takeoff</code>, <code>forward 50</code>, <code>land</code>, ...</td></tr>
+        <tr><td>Port <code>8889</code></td><td>drone -&gt; computer</td><td>Replies: <code>ok</code>, <code>error</code>, or an answer like <code>80</code> for <code>battery?</code></td></tr>
+        <tr><td>Port <code>11111</code></td><td>drone -&gt; computer</td><td>The video stream (after <code>streamon</code>) - used in Module 7</td></tr>
+        <tr><td>Port <code>8890</code></td><td>drone -&gt; computer</td><td>A constant stream of state: speed, height, battery, attitude</td></tr>
+      </table>
+      <div class="callout note">
+        <span class="callout-title">Why this matters</span>
+        You will never write raw UDP yourself - libraries do it for you. But when something fails,
+        knowing "commands go to 192.168.10.1:8889 and the answer comes back on the same port" turns a
+        mystery into a checklist: am I on the drone's Wi-Fi? Is the drone on? Is anything else already talking to it?
+      </div>
+
+      <h2 id="reset">Resetting the drone</h2>
+      <p>
+        In Module 4 you will teach the drone to join a different Wi-Fi network. To bring it back to its
+        own hotspot: turn it on, then <strong>hold the power button for 5-10 seconds</strong> until the LED
+        blinks rapidly. The drone forgets the saved network and broadcasts its own <code>TELLO-XXXXXX</code>
+        network again.
+      </p>
+
+      <div class="your-turn" id="yourturn">
+        <h3>Your turn</h3>
+        <ol>
+          <li>Power on the drone and find its network on your computer. What is the exact SSID?</li>
+          <li>Find and record your drone's serial number without looking it up in software.</li>
+          <li>If you have two drones: connect to each in turn and record both SSIDs and both serial numbers in a small table. You will use this table from Module 4 onward.</li>
+          <li>Explain in one sentence why your computer loses internet access while connected to the drone.</li>
+        </ol>
+      </div>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="prev" href="tello-drone-lab.html">Previous: Tello Drone Lab overview</a><a rel="next" href="tello-lab-module-2.html">Next: Setup &amp; your first flight program</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>
