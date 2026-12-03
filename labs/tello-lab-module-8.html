@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - MODULE 8 (labs/tello-lab-module-8.html)
+
+  WHAT THIS PAGE IS:
+  Module 8 of the Tello Drone Lab course, copied onto the lab site
+  at Praj's ask (WhatsApp, 2026-12-03: "Add to lab website").
+
+  WHERE THE CONTENT CAME FROM:
+  modules/module-8.html in the public repo RoboX2020/tello-lab
+  (course by Prajval Arora and Sai Srinivas Tatwik Meesala),
+  live at https://tello.prajvalarora.com. Converted 2026-12-03.
+  Only link paths changed; the teaching text is identical.
+
+  HOW TO EDIT:
+  The module text sits inside the <div class="prose"> below.
+  Callout/code/exercise styles live in
+  assets/labs/tello-drone-lab/tello-lab.css.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 8: Advanced projects: swarm + AI vision - RAS Lab, ASU</title>
+  <meta name="description" content="Four open-ended project briefs that combine everything: shared-network swarming,
+          mission pads, and camera intelligence. Pick one. Each brief">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block: module number, title, facts, authors. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; Module 8 of 8 &middot; Capstone</p>
+        <h1>Advanced projects: swarm + AI vision</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+        <p class="tello-meta"><span>Multi-session</span><span>Team-friendly</span><span>Uses Modules 1-7</span></p>
+      </header>
+
+      <!-- The module guide itself, from the original course site. -->
+      <div class="prose">
+      <h2 id="how">How capstones work</h2>
+      <p>
+        Nothing here is copy-paste. Each project states a goal, a suggested milestone path, and the
+        known traps. Budget time for the traps - they are where the learning is. Every project ends
+        with the same deliverables (bottom of page), modeled on real robotics lab submissions.
+      </p>
+
+      <h2 id="p1">Project A: follow-the-leader swarm</h2>
+      <p>
+        <strong>Goal:</strong> the lead drone tracks a colored marker with the Module 7 color follower -
+        on its own hotspot, flown by one computer - while a second computer (or a second program
+        channel) mirrors its movements to the rest of the swarm on the shared network.
+      </p>
+      <ul>
+        <li><strong>Milestone 1:</strong> one drone runs the color follower reliably (Module 7, Project 1).</li>
+        <li><strong>Milestone 2:</strong> log the lead drone's RC commands as it follows.</li>
+        <li><strong>Milestone 3:</strong> replay scaled-down versions of those commands to the swarm with <code>sync_these()</code>, delayed by a beat - the swarm "echoes" the leader.</li>
+      </ul>
+      <div class="callout note">
+        <span class="callout-title">The hard part</span>
+        The leader flies by continuous RC control; the swarm library flies by discrete moves.
+        Converting one into the other (integrate RC over a beat, then issue one move) is the real
+        engineering in this project. Keep echo moves small.
+      </div>
+
+      <h2 id="p2">Project B: coordinated search &amp; identify</h2>
+      <p>
+        <strong>Goal:</strong> two drones search an area for mission pads (Module 6). When a drone finds a
+        pad, it hovers over it, switches on its camera logic, and "reports" what it sees - for
+        example, whether a person is standing at its pad (Module 7's MobileNet detector pointed at
+        the right angle) or which color marker is placed there.
+      </p>
+      <ul>
+        <li><strong>Milestone 1:</strong> two-drone independent pad search works (Module 6 demo).</li>
+        <li><strong>Milestone 2:</strong> on a found pad, run a fixed camera inspection and print a one-line report (pad ID + what was seen).</li>
+        <li><strong>Milestone 3:</strong> collect both reports at the end and print a single mission summary.</li>
+      </ul>
+      <div class="callout note">
+        <span class="callout-title">The hard part</span>
+        Remember the trade-off from Module 4: no video in station mode. You will need a design
+        decision here - for example, pre-landing inspection approaches that do not need the live
+        stream, or running search and identification as separate sorties. Document your choice.
+      </div>
+
+      <h2 id="p3">Project C: choreographed formation show</h2>
+      <p>
+        <strong>Goal:</strong> a 60-90 second choreographed routine for three or more drones: fleet moves,
+        synchronized <code>sync_these()</code> passages, counter-rotations, curves, and at least two
+        mission-pad reorients that reset the formation mid-show.
+      </p>
+      <ul>
+        <li><strong>Milestone 1:</strong> storyboard on paper - every drone's path, drawn from above, no crossings.</li>
+        <li><strong>Milestone 2:</strong> each passage flown and timed individually.</li>
+        <li><strong>Milestone 3:</strong> the full show, start to finish, with reorients keeping the formation honest.</li>
+      </ul>
+      <div class="callout note">
+        <span class="callout-title">The hard part</span>
+        Battery discipline. A show that needs three batteries per drone is normal; plan battery
+        checks between takes, and expect the last take of the day to be the first one with fresh
+        batteries.
+      </div>
+
+      <h2 id="p4">Project D: gesture-controlled drone</h2>
+      <p>
+        <strong>Goal:</strong> replace the colored object in Module 7's follower with your hand. Use a hand
+        landmark model (for example MediaPipe Hands) on the drone's video stream, and map gestures
+        to commands: open palm to hover, point left/right to yaw, thumbs-up to take off, fist to land.
+      </p>
+      <ul>
+        <li><strong>Milestone 1:</strong> hand detection runs on the Tello stream at a usable frame rate.</li>
+        <li><strong>Milestone 2:</strong> gestures recognized and printed, drone still on the ground.</li>
+        <li><strong>Milestone 3:</strong> flight, one gesture at a time, with a "dead-man" gesture (no hand visible = hover).</li>
+      </ul>
+      <div class="callout note">
+        <span class="callout-title">The hard part</span>
+        False positives. A detector that sees a "land" gesture that was not there is a crash.
+        Require each gesture to be stable for several frames before acting on it.
+      </div>
+
+      <h2 id="deliverables">Deliverables (every project)</h2>
+      <table>
+        <tr><th>Item</th><th>What good looks like</th></tr>
+        <tr>
+          <td>Lab report</td>
+          <td>Goal, design (with your path drawings/diagrams), what worked, what failed and why, what you would do next. Honest failures score well.</td>
+        </tr>
+        <tr>
+          <td>Source code</td>
+          <td>Commented, runnable, with the serial numbers and network names stripped into one config block at the top.</td>
+        </tr>
+        <tr>
+          <td>Demonstration video</td>
+          <td>One unedited take of the full mission, plus your best take. Show the failures in the report, not just the success.</td>
+        </tr>
+        <tr>
+          <td>Safety review</td>
+          <td>Half a page: your flight area, your spacing plan, your emergency-stop setup, and one incident you handled or nearly had.</td>
+        </tr>
+      </table>
+
+      <h2 id="further">Take it further</h2>
+      <p>
+        The swarm library's own README lists where it wants to grow - all fair game for ambitious
+        capstones:
+      </p>
+      <ul>
+        <li><strong>Position tracking.</strong> Track each drone's estimated position from takeoff, enabling "return to start" and sharing pad locations between drones - the first step to truly collaborative swarms. Use <code>reorient()</code> to keep the estimate honest.</li>
+        <li><strong>Better error checking.</strong> Refused curve commands are the classic failure; validate arc geometry <em>before</em> takeoff.</li>
+        <li><strong>Fallback commands.</strong> Give flips and curves an <code>on_error</code> alternative, so a refused command leaves the drone somewhere predictable.</li>
+        <li><strong>Flight logs.</strong> Route the command/response stream into a log file you can replay and analyze.</li>
+      </ul>
+
+      <div class="your-turn">
+        <h3>The real final exercise</h3>
+        <p>
+          Teach this course. Pick any module, walk a friend through it, and watch where they get
+          stuck - then improve that part of the guide. That is how this course was built.
+        </p>
+      </div>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="prev" href="tello-lab-module-7.html">Previous: Camera &amp; AI vision</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>

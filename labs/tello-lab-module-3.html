@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - MODULE 3 (labs/tello-lab-module-3.html)
+
+  WHAT THIS PAGE IS:
+  Module 3 of the Tello Drone Lab course, copied onto the lab site
+  at Praj's ask (WhatsApp, 2026-12-03: "Add to lab website").
+
+  WHERE THE CONTENT CAME FROM:
+  modules/module-3.html in the public repo RoboX2020/tello-lab
+  (course by Prajval Arora and Sai Srinivas Tatwik Meesala),
+  live at https://tello.prajvalarora.com. Converted 2026-12-03.
+  Only link paths changed; the teaching text is identical.
+
+  HOW TO EDIT:
+  The module text sits inside the <div class="prose"> below.
+  Callout/code/exercise styles live in
+  assets/labs/tello-drone-lab/tello-lab.css.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3: Flight moves &amp; missions - RAS Lab, ASU</title>
+  <meta name="description" content="The full movement vocabulary: six directions, rotation, speed control and flips.
+          Then the big step - combining single moves into a planned m">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block: module number, title, facts, authors. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; Module 3 of 8 &middot; Basics</p>
+        <h1>Flight moves & missions</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+        <p class="tello-meta"><span>~1.5 hours</span><span>djitellopy</span><span>1 drone, direct hotspot</span><span>Needs clear floor space</span></p>
+      </header>
+
+      <!-- The module guide itself, from the original course site. -->
+      <div class="prose">
+      <h2 id="objectives">What you will learn</h2>
+      <ul>
+        <li>Every basic movement command and its limits</li>
+        <li>Why distances and angles are relative to the drone, not the room</li>
+        <li>How to plan a multi-step mission and keep it predictable</li>
+        <li>How to pace commands so the drone finishes one before the next begins</li>
+      </ul>
+
+      <h2 id="vocab">Key vocabulary</h2>
+      <ul>
+        <li><strong>Relative movement</strong> - <code>forward</code> means "the way the camera points", not "away from you". If the drone is facing you, its forward is your toward-you.</li>
+        <li><strong>Yaw</strong> - rotation around the vertical axis: spinning in place to face a new direction.</li>
+        <li><strong>Mission</strong> - a planned sequence of moves flown as one program.</li>
+        <li><strong>Drift</strong> - small position errors that add up over a mission. Indoor drones hold position well but not perfectly.</li>
+      </ul>
+
+      <h2 id="moves">The movement toolbox</h2>
+      <figure>
+        <div class="figure-box">
+          <img src="../assets/labs/tello-drone-lab/figures/diagram-axes.svg" alt="Diagram of the Tello seen from above with forward, back, left, right, up, down and rotation arrows" width="620">
+        </div>
+        <figcaption>All moves are relative to the drone's nose. Rotate the drone and every direction rotates with it.</figcaption>
+      </figure>
+
+      <table>
+        <tr><th>djitellopy call</th><th>What it does</th><th>Valid range</th></tr>
+        <tr><td><code>move_forward(d)</code> / <code>move_back(d)</code></td><td>Fly forward or backward <code>d</code> cm</td><td>20-500 cm</td></tr>
+        <tr><td><code>move_left(d)</code> / <code>move_right(d)</code></td><td>Fly sideways <code>d</code> cm</td><td>20-500 cm</td></tr>
+        <tr><td><code>move_up(d)</code> / <code>move_down(d)</code></td><td>Climb or descend <code>d</code> cm</td><td>20-500 cm</td></tr>
+        <tr><td><code>rotate_clockwise(a)</code> / <code>rotate_counter_clockwise(a)</code></td><td>Spin in place <code>a</code> degrees</td><td>1-360 deg</td></tr>
+        <tr><td><code>set_speed(s)</code></td><td>Set flight speed</td><td>10-100 cm/s</td></tr>
+        <tr><td><code>flip("f")</code></td><td>Somersault: <code>"f"</code> forward, <code>"b"</code> back, <code>"l"</code> left, <code>"r"</code> right</td><td>needs healthy battery</td></tr>
+        <tr><td><code>get_height()</code> / <code>get_battery()</code></td><td>Read current height (cm) / charge (%)</td><td>any time</td></tr>
+      </table>
+
+      <div class="callout note">
+        <span class="callout-title">Note</span>
+        Each call is <strong>blocking</strong>: djitellopy waits for the drone's <code>ok</code> before returning.
+        A short <code>time.sleep()</code> after a move is still a good habit - it gives the drone a moment to
+        stop drifting before the next command.
+      </div>
+
+      <h2 id="moves-script">Try every move</h2>
+      <p>
+        This script exercises the whole toolbox once, slowly. Save as <code>moves_practice.py</code>
+        and fly it in a clear space:
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">moves_practice.py</div>
+        <pre><code>from djitellopy import Tello
+import time
+
+drone = Tello()
+drone.connect()
+print(f"Battery: {drone.get_battery()}%")
+
+drone.takeoff()
+time.sleep(1)
+
+drone.set_speed(30)          # gentle speed while learning (cm/s)
+
+drone.move_up(40)            # climb to ~90 cm
+time.sleep(1)
+drone.move_forward(50)       # 50 cm the way the camera points
+time.sleep(1)
+drone.move_right(50)         # 50 cm to the drone's right
+time.sleep(1)
+drone.rotate_clockwise(90)   # quarter turn to the right
+time.sleep(1)
+drone.move_back(30)
+time.sleep(1)
+drone.move_down(40)          # back to hover height
+
+drone.land()
+print("Done.")</code></pre>
+      </div>
+
+      <div class="callout check">
+        <span class="callout-title">Checkpoint</span>
+        The drone climbs, walks through each move with a pause between them, and lands.
+        If any single move errored, the program stopped there - which move, and does the table above explain why?
+      </div>
+
+      <h2 id="square">Mission: fly a square</h2>
+      <p>
+        A square is the "hello world" of drone missions: four sides, four turns, back where it
+        started. Two ideas make it clean: a <strong>loop</strong> so each side is written once, and a
+        <strong>90 degree turn</strong> after every side.
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">square_mission.py</div>
+        <pre><code>from djitellopy import Tello
+import time
+
+SIDE_CM = 80          # length of one side of the square
+PAUSE_S = 1           # settle time after every move
+
+drone = Tello()
+drone.connect()
+
+battery = drone.get_battery()
+print(f"Battery: {battery}%")
+if battery &lt; 30:
+    print("Charge first - a mission needs more battery than a hop.")
+    raise SystemExit
+
+drone.takeoff()
+time.sleep(1)
+
+for side in range(4):                 # a square has 4 sides
+    print(f"Side {side + 1} of 4")
+    drone.move_forward(SIDE_CM)       # fly one side
+    time.sleep(PAUSE_S)
+    drone.rotate_clockwise(90)        # turn for the next side
+    time.sleep(PAUSE_S)
+
+drone.land()
+print("Square complete - where did it actually land vs. where it started?")</code></pre>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-title">Watch the landing spot</span>
+        It will not be exactly the takeoff spot. Small errors in each move and each turn add up -
+        that is <em>drift</em>, and managing it is half of real drone programming. Module 6 shows how
+        mission pads let the EDU correct its position mid-flight.
+      </div>
+
+      <h2 id="flips">Flips</h2>
+      <p>
+        <code>drone.flip("f")</code> (or <code>"b"</code>, <code>"l"</code>, <code>"r"</code>) makes the drone
+        somersault in that direction. Two rules:
+      </p>
+      <ul>
+        <li>The drone refuses to flip on a low battery - expect it to work only above roughly half charge.</li>
+        <li>A flip needs room above and around the drone. Never flip toward a person, a wall, or the ceiling.</li>
+      </ul>
+
+      <div class="your-turn" id="yourturn">
+        <h3>Your turn</h3>
+        <ol>
+          <li>Fly an equilateral triangle. What angle should each turn be? (Careful: the turn is the <em>outside</em> angle.)</li>
+          <li>Fly a square <em>counter-clockwise</em> instead of clockwise.</li>
+          <li>Fly your first initial in the air with moves and turns. Sketch the path on paper first, with distances.</li>
+          <li>Make the square mission print the battery after every side. How much does one square cost?</li>
+          <li>Challenge: write a function <code>fly_polygon(sides, side_cm)</code> that flies any regular polygon. Test it with 3, 4 and 6 sides.</li>
+        </ol>
+      </div>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="prev" href="tello-lab-module-2.html">Previous: Setup &amp; your first flight program</a><a rel="next" href="tello-lab-module-4.html">Next: Put the drone on a shared Wi-Fi network</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>

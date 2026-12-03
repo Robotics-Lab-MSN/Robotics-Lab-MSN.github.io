@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - COURSE OVERVIEW (labs/tello-drone-lab.html)
+
+  WHAT THIS PAGE IS:
+  The home page of the Tello Drone Lab course on the lab site:
+  what the course is, the safety rules, the hardware list, the
+  module directory, downloads and credits.
+
+  WHERE THE CONTENT CAME FROM:
+  index.html in the public repo RoboX2020/tello-lab (course by
+  Prajval Arora and Sai Srinivas Tatwik Meesala), live at
+  https://tello.prajvalarora.com. Copied at Praj's ask
+  (WhatsApp, 2026-12-03).
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tello Drone Lab - RAS Lab, ASU</title>
+  <meta name="description" content="An eight-module Python course for the Ryze Tello EDU drone: connect, fly, swarm and see.">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; eight-module course</p>
+        <h1>Program real drones with Python: first flight to an AI-vision swarm</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+      </header>
+
+      <!-- The course text, from the original course site home page. -->
+      <div class="prose">
+<h2>What this course is</h2>
+        <p>
+          Tello Drone Lab is a set of eight progressive learning modules for the Tello EDU drone.
+          Every module is a complete guide: what you need before you start, the new ideas explained
+          in plain words, copyable code that has been flown on real hardware, checkpoints so you
+          know it worked, and exercises ("Your Turn") that make you extend it yourself.
+        </p>
+        <p>
+          The code throughout the course comes from a real Tello EDU workspace: a first-flight test
+          script, a Wi-Fi configuration tool, a multi-drone swarm library, and two vision flyers
+          (a color follower and a person follower). You start by flying one drone with three lines
+          of Python, and end by combining everything into swarm projects with AI vision.
+        </p>
+      </section>
+
+
+        <h2>Read this before anything flies</h2>
+        <div class="callout warn">
+          <span class="callout-title">Safety rules for every module</span>
+          <ul style="margin: 6px 0 0;">
+            <li><strong>Spinning propellers cut.</strong> Keep propeller guards on, and keep fingers, hair and loose clothing away from a powered drone.</li>
+            <li><strong>Clear space.</strong> Fly indoors over a clear floor, at least 2 meters from people, glass and obstacles in every direction. More space per drone when swarming.</li>
+            <li><strong>Battery check, every flight.</strong> Below 20% the drone can behave unpredictably; below ~50% it may refuse flips. Land and swap batteries.</li>
+            <li><strong>One person calls the shots.</strong> When several drones fly, one person runs the code and everyone else stays clear.</li>
+            <li><strong>Know the kill switch.</strong> Closing the program does not always land the drone. Keep the emergency-stop script from Module 6 ready when you fly more than one drone.</li>
+            <li><strong>Small drone, still a drone.</strong> Follow your local rules and your venue's rules, even indoors.</li>
+          </ul>
+        </div>
+      
+
+<h2>What you need</h2>
+        <table>
+          <tr><th>Item</th><th>Details</th><th>Needed from</th></tr>
+          <tr>
+            <td>Ryze Tello EDU</td>
+            <td>Charged battery, propeller guards on. The original Tello works for Modules 1-3 and 7, but it cannot join a shared Wi-Fi network and has no mission pads, so the swarm modules need the EDU.</td>
+            <td>Module 1</td>
+          </tr>
+          <tr>
+            <td>A computer</td>
+            <td>Windows, macOS or Linux with Wi-Fi and Python 3.8 or newer.</td>
+            <td>Module 1</td>
+          </tr>
+          <tr>
+            <td>A Wi-Fi router (or phone hotspot)</td>
+            <td>Any 2.4 GHz network all the drones and your computer can join. Required for swarming.</td>
+            <td>Module 4</td>
+          </tr>
+          <tr>
+            <td>More Tello EDUs</td>
+            <td>Two or more, each with its serial number (sticker inside the battery compartment).</td>
+            <td>Module 5</td>
+          </tr>
+          <tr>
+            <td>Mission pads</td>
+            <td>The printed marker cards that ship with the Tello EDU.</td>
+            <td>Module 6</td>
+          </tr>
+          <tr>
+            <td>Python packages</td>
+            <td><code>djitellopy</code> for one drone; <code>netifaces</code> + <code>netaddr</code> for the swarm library; <code>opencv-python</code> + <code>numpy</code> for vision. Each module gives the exact install command.</td>
+            <td>Module 2</td>
+          </tr>
+        </table>
+      </section>
+      </div>
+
+      <!-- The module directory, in the same card style as labs.html. -->
+      <h2 class="section-title" id="modules">The modules</h2>
+      <p class="section-text">Work through them in order. Each one assumes the ones before it.</p>
+      <div class="card-grid">
+          <article class="card"><p class="card-tag">Module 1 &middot; Basics</p><h3 class="card-title">Meet the Tello EDU &amp; connect to its hotspot</h3><p class="card-text">Charge, power on, find the serial number, and connect your computer to the drone's own Wi-Fi network.</p><p class="card-link"><a href="tello-lab-module-1.html">Open Module 1 &rarr;</a></p></article>
+          <article class="card"><p class="card-tag">Module 2 &middot; Basics</p><h3 class="card-title">Setup &amp; your first flight program</h3><p class="card-text">Install Python and djitellopy, then run a first script that connects, checks the battery, takes off, hovers and lands.</p><p class="card-link"><a href="tello-lab-module-2.html">Open Module 2 &rarr;</a></p></article>
+          <article class="card"><p class="card-tag">Module 3 &middot; Basics</p><h3 class="card-title">Flight moves &amp; missions</h3><p class="card-text">All six directions, rotation, speed and flips, then combine moves into planned missions.</p><p class="card-link"><a href="tello-lab-module-3.html">Open Module 3 &rarr;</a></p></article>
+          <article class="card"><p class="card-tag">Module 4 &middot; Intermediate</p><h3 class="card-title">Put the drone on a shared Wi-Fi network</h3><p class="card-text">Teach the Tello EDU to join your router instead of hosting its own hotspot - the key to multi-drone flight.</p><p class="card-link"><a href="tello-lab-module-4.html">Open Module 4 &rarr;</a></p></article>
+          <article class="card"><p class="card-tag">Module 5 &middot; Intermediate</p><h3 class="card-title">Fly multiple drones</h3><p class="card-text">Meet the FlyTello swarm library: number drones by serial number and fly them together.</p><p class="card-link"><a href="tello-lab-module-5.html">Open Module 5 &rarr;</a></p></article>
+          <article class="card"><p class="card-tag">Module 6 &middot; Intermediate</p><h3 class="card-title">Swarm coordination &amp; mission-pad search</h3><p class="card-text">Mission pads for positioning, spiral search patterns and the emergency-stop drill.</p><p class="card-link"><a href="tello-lab-module-6.html">Open Module 6 &rarr;</a></p></article>
+          <article class="card"><p class="card-tag">Module 7 &middot; Advanced</p><h3 class="card-title">Camera &amp; AI vision</h3><p class="card-text">Open the video stream with OpenCV; track colors and follow a person with a MobileNet neural network.</p><p class="card-link"><a href="tello-lab-module-7.html">Open Module 7 &rarr;</a></p></article>
+          <article class="card"><p class="card-tag">Module 8 &middot; Capstone</p><h3 class="card-title">Advanced projects: swarm + AI vision</h3><p class="card-text">Four capstone briefs that combine everything, plus project ideas.</p><p class="card-link"><a href="tello-lab-module-8.html">Open Module 8 &rarr;</a></p></article>
+      </div>
+
+      <div class="prose">
+
+        <h2>Downloads</h2>
+        <p>
+          Every script shown in the modules is included in the starter package, ready to run.
+          The same files are also linked individually inside each module.
+        </p>
+        <table>
+          <tr><th>Package</th><th>What is inside</th><th></th></tr>
+          <tr>
+            <td><strong>Starter code (ZIP)</strong></td>
+            <td>All course scripts: first-flight test, square mission, Wi-Fi setup, the FlyTello swarm library, swarm demos, color follow, human follow, and the emergency-stop tool.</td>
+            <td><a class="btn btn-outline" href="../assets/labs/tello-drone-lab/downloads/tello-lab-starter-code.zip">Download ZIP</a></td>
+          </tr>
+          <tr>
+            <td><strong>Source code (GitHub)</strong></td>
+            <td>The whole site and the starter code as a GitHub repository: browse the files, open an issue, or clone it.</td>
+            <td><a class="btn btn-outline" href="https://github.com/RoboX2020/tello-lab">Open GitHub</a></td>
+          </tr>
+          <tr>
+            <td><strong>MobileNet SSD model</strong></td>
+            <td>The person-detection model for Module 7 (about 200 MB). Downloaded from the official TensorFlow model zoo, not from this site.</td>
+            <td><a class="btn btn-outline" href="modules/module-7.html#get-model">How to get it</a></td>
+          </tr>
+        </table>
+      
+
+<h2>Credits &amp; sources</h2>
+        <p class="muted">
+          Course content and code by <strong>Prajval Arora</strong> and <strong>Sai Srinivas Tatwik Meesala</strong>, built from Prajval's Tello EDU workspace.
+          The multi-drone library (<code>fly_tello.py</code>, <code>comms_manager.py</code>, <code>tello.py</code>)
+          is the open-source <em>TelloEduSwarmSearch</em> project by Dave Walker (MIT license, included),
+          extended and flown by the author. Single-drone control uses the open-source
+          <a href="https://github.com/damiafuentes/DJITelloPy">djitellopy</a> package.
+          Person detection uses <a href="https://github.com/tensorflow/models">TensorFlow's</a> SSD MobileNet v2 (COCO).
+          The Tello EDU is made by <a href="https://www.ryzerobotics.com/tello-edu">Ryze Robotics</a>;
+          this course is an independent educational resource, not an official Ryze product.
+        </p>
+      </section>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="next" href="tello-lab-module-1.html">Next: Meet the Tello EDU &amp; connect to its hotspot</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>

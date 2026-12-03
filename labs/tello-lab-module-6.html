@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - MODULE 6 (labs/tello-lab-module-6.html)
+
+  WHAT THIS PAGE IS:
+  Module 6 of the Tello Drone Lab course, copied onto the lab site
+  at Praj's ask (WhatsApp, 2026-12-03: "Add to lab website").
+
+  WHERE THE CONTENT CAME FROM:
+  modules/module-6.html in the public repo RoboX2020/tello-lab
+  (course by Prajval Arora and Sai Srinivas Tatwik Meesala),
+  live at https://tello.prajvalarora.com. Converted 2026-12-03.
+  Only link paths changed; the teaching text is identical.
+
+  HOW TO EDIT:
+  The module text sits inside the <div class="prose"> below.
+  Callout/code/exercise styles live in
+  assets/labs/tello-drone-lab/tello-lab.css.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6: Swarm coordination &amp; mission-pad search - RAS Lab, ASU</title>
+  <meta name="description" content="Give the swarm eyes of a sort: mission pads let each drone know exactly where it is.
+          You will re-center drones over pads mid-flight, run spi">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block: module number, title, facts, authors. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; Module 6 of 8 &middot; Intermediate</p>
+        <h1>Swarm coordination & mission-pad search</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+        <p class="tello-meta"><span>~2 hours</span><span>Mission pads required</span><span>1-2+ Tello EDUs</span><span>Station mode (Module 4)</span></p>
+      </header>
+
+      <!-- The module guide itself, from the original course site. -->
+      <div class="prose">
+      <h2 id="objectives">What you will learn</h2>
+      <ul>
+        <li>What mission pads are and how the EDU uses them for positioning</li>
+        <li>Re-centering over a pad with <code>reorient()</code> to cancel drift</li>
+        <li>Pad searches with <code>search_spiral()</code> and <code>search_pattern()</code></li>
+        <li>Truly independent per-drone missions with <code>individual_behaviours()</code></li>
+        <li>The emergency-stop tool, and when to use it</li>
+      </ul>
+
+      <h2 id="vocab">Key vocabulary</h2>
+      <ul>
+        <li><strong>Mission pad</strong> - a printed marker card (ships with the EDU) that the downward camera recognizes. Each pad has an ID like <code>m1</code>, <code>m2</code>, ..., <code>m8</code>.</li>
+        <li><strong>Pad detection</strong> - the onboard mode that watches for pads and reports pad-relative coordinates. Off by default; your code turns it on.</li>
+        <li><strong>Reorient</strong> - FlyTello's helper that centers the drone over a pad it can see, restoring an exact known position.</li>
+        <li><strong>Independent behavior</strong> - a function each drone runs on its own thread, in parallel with the others.</li>
+      </ul>
+
+      <h2 id="pads">Mission pads: position you can trust</h2>
+      <p>
+        Module 3 ended with drift: after a few moves, the drone's idea of its position and the truth
+        quietly disagree. Mission pads fix that. When pad detection is on and the downward camera
+        sees a pad, the drone reports its exact position relative to that pad - and FlyTello's
+        <code>reorient()</code> uses that to park the drone precisely over the pad:
+      </p>
+      <div class="codeblock without-name">
+        <pre><code>with FlyTello(my_tellos) as fly:
+    fly.pad_detection_on()                    # start watching for pads
+    fly.set_pad_detection(direction='downward')  # use the downward camera
+    fly.takeoff()
+    fly.reorient(height=100, pad='m-2')       # center over mission pad m-2 at 1 m height</code></pre>
+      </div>
+      <div class="callout note">
+        <span class="callout-title">The habit that makes long missions work</span>
+        From the course's own flight scripts: insert <code>fly.reorient(...)</code> between phases of a
+        mission. Each reorient erases the drift that accumulated since the last one, so errors never
+        get the chance to add up.
+      </div>
+
+      <h2 id="single">Single-drone pad mission</h2>
+      <p>
+        This is the course's own demo script, flown with one drone and one pad. Setup: the Tello sits
+        on mission pad m-2, facing the same direction as the pad. It visits a short routine of moves,
+        curves and flips, re-centering over the pad between phases:
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">demo_single.py</div>
+        <pre><code>from fly_tello import FlyTello
+my_tellos = list()
+
+
+#
+# SIMPLE EXAMPLE - SINGLE TELLO WITH MISSION PAD
+#
+# SETUP: Tello on Mission Pad, facing in direction of the pad - goes max 50cm left and 100cm forward - takes ~45sec
+#
+
+#
+# MAIN FLIGHT CONTROL LOGIC
+#
+
+# Define the Tello's we're using, in the order we want them numbered
+my_tellos.append('0TQ3XXXXXXXXXX')  # 1-Yellow
+# my_tellos.append('0TQ3XXXXXXXXXX')  # 2-Blue
+# my_tellos.append('0TQ3YYYYYYYYYY')  # 3-Green
+# my_tellos.append('0TQ3ZZZZZZZZZZ')  # 4-Red
+
+# Control the flight
+with FlyTello(my_tellos) as fly:
+    fly.takeoff()
+    fly.forward(dist=50)
+    fly.back(dist=50)
+    fly.reorient(height=100, pad='m-2')
+    fly.left(dist=50)
+    fly.flip(direction='right')
+    fly.reorient(height=100, pad='m-2')
+    fly.curve(x1=50, y1=30, z1=0, x2=100, y2=30, z2=-20, speed=60)
+    fly.curve(x1=-50, y1=-30, z1=0, x2=-100, y2=-30, z2=20, speed=60)
+    fly.reorient(height=100, pad='m-2')
+    fly.rotate_cw(angle=360, tello=1)
+    fly.straight_from_pad(x=30, y=0, z=75, speed=100, pad='m-2')
+    fly.flip(direction='back')
+    fly.reorient(height=50, pad='m-2')
+    fly.land()</code></pre>
+      </div>
+
+      <p>
+        Two commands here go beyond plain moves: <code>curve()</code> flies an arc between two offset
+        points (the drone must be able to see the geometry - bad arc radii are the most common cause
+        of a refused command), and <code>straight_from_pad()</code> flies to a point <em>measured from the
+        pad</em>, not from wherever the drone happens to be.
+      </p>
+
+      <div class="callout check">
+        <span class="callout-title">Checkpoint</span>
+        The drone completes the routine and, thanks to the reorients, finishes within a few
+        centimeters of the pad center instead of drifting away over the flight.
+      </div>
+
+      <h2 id="search">Independent swarm search</h2>
+      <p>
+        Real search missions do not sync drones - each one searches its own area. FlyTello models
+        this with <code>individual_behaviours()</code>: you write one function describing a single drone's
+        mission, and every drone runs it in parallel, with its own arguments. In this adapted demo,
+        two drones spiral outward from their takeoff spots, each hunting for a different mission pad.
+        The first to find its pad lands on it:
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">demo_search.py</div>
+        <pre><code>from fly_tello import FlyTello
+my_tellos = list()
+
+
+#
+# SIMPLE EXAMPLE - TWO TELLOs INDEPENDENTLY SEARCHING FOR MISSION PADS, IN AN OUTWARD SPIRAL PATTERN.
+#
+# PHYSICAL SETUP: Two Tellos back to back, ~30-50cm apart, with mission pads scattered roughly around.
+#
+
+
+#
+# INDIVIDUAL BEHAVIOURAL FUNCTIONS
+#
+
+def threaded_search_test(tello, pad_id):
+    """ This function defines Tello behaviour for the search itself, when each Tello is searching independently. """
+    found = fly.search_spiral(dist=50, spirals=2, height=100, speed=100, pad=pad_id, tello=tello)
+    if found:
+        print('[Search]Tello %d Found the Mission Pad!' % tello)
+        # Hover at low-level directly over the pad, to make an accurate landing
+        fly.reorient(height=40, pad=pad_id, tello=tello, sync=False)
+        fly.land(tello=tello)
+        fly.flight_complete(tello=tello)
+
+
+#
+# MAIN FLIGHT CONTROL LOGIC
+#
+
+# Define the Tello's we're using, in the order we want them numbered
+my_tellos.append('0TQ3XXXXXXXXXX')  # 1-Yellow
+my_tellos.append('0TQ3YYYYYYYYYY')  # 2-Blue
+# my_tellos.append('0TQ3ZZZZZZZZZZ')  # 3-Green
+# my_tellos.append('0TQ3WWWWWWWWWW')  # 4-Red
+
+# Control the flight
+with FlyTello(my_tellos) as fly:
+    fly.pad_detection_on()
+    fly.set_pad_detection(direction='downward')
+    fly.takeoff()
+    with fly.individual_behaviours():
+        # Tellos will each fly independently, as defined in the function above.  If they find their own mission pad they
+        #  will land and ignore any later commands.  Otherwise, they will continue after the with statement ends.
+        fly.run_individual(threaded_search_test, tello_num=1, pad_id='m1')
+        fly.run_individual(threaded_search_test, tello_num=2, pad_id='m2')
+    fly.land()</code></pre>
+      </div>
+
+      <p>
+        Notice what is new: <code>search_spiral()</code> bundles a whole search strategy into one call and
+        answers <code>True</code>/<code>False</code>; <code>run_individual()</code> passes per-drone arguments
+        (<code>pad_id='m1'</code> vs <code>'m2'</code>); and <code>flight_complete()</code> lets a finished drone
+        sit out the rest of the program. There is also <code>search_pattern()</code>, which takes your own
+        list of waypoints instead of a spiral.
+      </p>
+
+      <h2 id="emergency">The emergency-stop drill</h2>
+      <p>
+        With several drones in the air you need a stop that does not depend on your main program
+        still running. The starter package includes <code>emergency_stop.py</code>: a standalone script
+        that scans the network and fires the SDK <code>emergency</code> command at every drone it finds.
+        The command kills the motors instantly - the drones drop.
+      </p>
+      <div class="callout warn">
+        <span class="callout-title">Drill this before you need it</span>
+        <ul style="margin: 6px 0 0;">
+          <li>Before every swarm session: open a second terminal with <code>python emergency_stop.py</code> typed and ready.</li>
+          <li><code>emergency</code> cuts the motors <em>in the air</em> - drones will fall and can break. It is for people-at-risk, not for saving a flight.</li>
+          <li>For a bad-but-controlled flight, your first tool is the context manager: crash the program (Ctrl+C raises an exception) and FlyTello lands the fleet.</li>
+        </ul>
+      </div>
+
+      <div class="your-turn" id="yourturn">
+        <h3>Your turn</h3>
+        <ol>
+          <li>Lay out two pads and have one drone take off from pad m-2, visit m-1, and land there. Use <code>straight_from_pad()</code> and a final <code>reorient()</code>.</li>
+          <li>Hide a pad in the flight area (face up, known only roughly). Use <code>search_spiral()</code> from three different takeoff spots. How often is 2 spirals enough? Try 3.</li>
+          <li>Design a search grid for two drones that covers a 3 m x 3 m area without overlapping paths, using <code>search_pattern()</code>. Draw it first, then fly it.</li>
+          <li>Run the emergency-stop drill at 50 cm hover: main program hovering, second terminal ready. Describe exactly what happened to the drone, and reset your expectations for fall damage.</li>
+        </ol>
+      </div>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="prev" href="tello-lab-module-5.html">Previous: Fly multiple drones</a><a rel="next" href="tello-lab-module-7.html">Next: Camera &amp; AI vision</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>

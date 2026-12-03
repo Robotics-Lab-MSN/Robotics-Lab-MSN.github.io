@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - MODULE 2 (labs/tello-lab-module-2.html)
+
+  WHAT THIS PAGE IS:
+  Module 2 of the Tello Drone Lab course, copied onto the lab site
+  at Praj's ask (WhatsApp, 2026-12-03: "Add to lab website").
+
+  WHERE THE CONTENT CAME FROM:
+  modules/module-2.html in the public repo RoboX2020/tello-lab
+  (course by Prajval Arora and Sai Srinivas Tatwik Meesala),
+  live at https://tello.prajvalarora.com. Converted 2026-12-03.
+  Only link paths changed; the teaching text is identical.
+
+  HOW TO EDIT:
+  The module text sits inside the <div class="prose"> below.
+  Callout/code/exercise styles live in
+  assets/labs/tello-drone-lab/tello-lab.css.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2: Setup &amp; your first flight program - RAS Lab, ASU</title>
+  <meta name="description" content="Install the Python tools, then run a twenty-line script that connects to the drone,
+          checks its battery, takes off, hovers for three seconds ">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block: module number, title, facts, authors. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; Module 2 of 8 &middot; Basics</p>
+        <h1>Setup & your first flight program</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+        <p class="tello-meta"><span>~1 hour</span><span>First flight</span><span>djitellopy</span><span>1 drone, direct hotspot</span></p>
+      </header>
+
+      <!-- The module guide itself, from the original course site. -->
+      <div class="prose">
+      <div class="callout warn">
+        <span class="callout-title">Before any takeoff</span>
+        Propeller guards on. Two meters of clear space in every direction. Nobody reaching toward
+        the drone while it is powered. Review the <a href="tello-drone-lab.html#safety">safety rules</a> once now -
+        they apply to every module.
+      </div>
+
+      <h2 id="objectives">What you will learn</h2>
+      <ul>
+        <li>Set up a clean Python environment for drone code</li>
+        <li>Install and use the <code>djitellopy</code> library</li>
+        <li>Connect, read the battery, take off, hover and land - from code</li>
+        <li>Build the battery safety check into every flight script you write</li>
+      </ul>
+
+      <h2 id="before">Before you start</h2>
+      <ul>
+        <li>Module 1 complete: your computer connects to the drone's <code>TELLO-XXXXXX</code> hotspot</li>
+        <li>Python 3.8 or newer installed (<code>python3 --version</code> in a terminal to check)</li>
+        <li>The drone charged and on, computer joined to its hotspot</li>
+      </ul>
+
+      <h2 id="vocab">Key vocabulary</h2>
+      <ul>
+        <li><strong>venv (virtual environment)</strong> - a private folder of Python packages for one project, so drone packages never fight with anything else on your computer.</li>
+        <li><strong>pip</strong> - Python's package installer.</li>
+        <li><strong>djitellopy</strong> - the friendly open-source library that turns <code>drone.takeoff()</code> into the UDP commands you met in Module 1.</li>
+        <li><strong>Blocking command</strong> - a call that waits until the drone confirms it finished before your program continues.</li>
+      </ul>
+
+      <h2 id="install">Install the tools</h2>
+      <p>Open a terminal and create a project folder with a virtual environment:</p>
+
+      <div class="codeblock">
+        <div class="filename">Terminal - macOS / Linux</div>
+        <pre><code>mkdir tello-lab && cd tello-lab
+python3 -m venv venv
+source venv/bin/activate
+pip install djitellopy</code></pre>
+      </div>
+
+      <div class="codeblock">
+        <div class="filename">Terminal - Windows (PowerShell)</div>
+        <pre><code>mkdir tello-lab; cd tello-lab
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install djitellopy</code></pre>
+      </div>
+
+      <div class="callout note">
+        <span class="callout-title">Note</span>
+        <code>djitellopy</code> pulls in <code>numpy</code>, <code>opencv-python</code> and <code>av</code> (video
+        decoding) by itself. You only need the extra packages for later modules, and each module
+        tells you when. From now on, activate the venv every time you work: <code>source venv/bin/activate</code>
+        (or the Windows line above).
+      </div>
+
+      <h2 id="first-program">The first flight program</h2>
+      <p>
+        Save this as <code>test_drone.py</code>. Read it top to bottom before running - it is short,
+        and every line earns its place:
+      </p>
+
+      <div class="codeblock">
+        <div class="filename">test_drone.py</div>
+        <pre><code>from djitellopy import Tello
+import time
+
+def main():
+    print("Initializing Tello drone...")
+    drone = Tello()
+
+    print("Connecting to drone...")
+    # This requires your computer to be connected to the Tello's Wi-Fi network
+    drone.connect()
+
+    # Check the battery level
+    battery = drone.get_battery()
+    print(f"Battery Life: {battery}%")
+
+    if battery &lt; 20:
+        print("Battery too low for safe takeoff. Exiting.")
+        return
+
+    print("Taking off...")
+    drone.takeoff()
+
+    # Hover for 3 seconds
+    time.sleep(3)
+
+    print("Landing...")
+    drone.land()
+
+    print("Test complete!")
+
+if __name__ == "__main__":
+    main()</code></pre>
+      </div>
+
+      <p>What each piece does:</p>
+      <ul>
+        <li><code>Tello()</code> creates the drone object. No connection yet.</li>
+        <li><code>drone.connect()</code> puts the drone in SDK (command) mode. It only works if your computer is on the drone's hotspot.</li>
+        <li><code>drone.get_battery()</code> asks for the charge level. <strong>The check that follows is a habit, not decoration:</strong> under 20% the drone can misbehave, so the program refuses to fly.</li>
+        <li><code>drone.takeoff()</code> climbs to roughly 50 cm and holds position.</li>
+        <li><code>time.sleep(3)</code> leaves it hovering for three seconds.</li>
+        <li><code>drone.land()</code> brings it down gently.</li>
+      </ul>
+
+      <h2 id="run">Run it</h2>
+      <ol>
+        <li>Drone on a clear patch of floor, powered, LED blinking.</li>
+        <li>Computer joined to the <code>TELLO-XXXXXX</code> network.</li>
+        <li>Stand back, then run:</li>
+      </ol>
+      <div class="codeblock without-name">
+        <pre><code>python test_drone.py</code></pre>
+      </div>
+      <div class="callout check">
+        <span class="callout-title">Checkpoint</span>
+        The terminal prints the battery level, the drone rises to about knee height, hangs in the
+        air for three seconds, lands by itself, and you see <code>Test complete!</code>. You just flew a
+        drone with code.
+      </div>
+
+      <h2 id="trouble">Troubleshooting</h2>
+      <table>
+        <tr><th>Symptom</th><th>Most likely cause and fix</th></tr>
+        <tr>
+          <td><code>connect()</code> hangs or errors</td>
+          <td>You are not on the drone's Wi-Fi. Check the network name. Also turn the drone off and on - it drops stale connections.</td>
+        </tr>
+        <tr>
+          <td>"Battery too low" but the battery is charged</td>
+          <td>Re-seat the battery and retry. A loose battery reports odd values.</td>
+        </tr>
+        <tr>
+          <td>Takeoff command returns an error</td>
+          <td>Usually low battery, or the downward sensors cannot see (too dark / featureless floor). Move somewhere brighter with a patterned floor.</td>
+        </tr>
+        <tr>
+          <td>It worked once, now nothing responds</td>
+          <td>Another program may still be holding the command port. Close old terminals, power-cycle the drone, reconnect.</td>
+        </tr>
+      </table>
+
+      <div class="your-turn" id="yourturn">
+        <h3>Your turn</h3>
+        <ol>
+          <li>Change the hover from 3 to 5 seconds. Trivial edit, but fly it - noticing the drone hold position teaches you how good the downward sensors are.</li>
+          <li>Add <code>print(drone.query_sdk_version())</code> and <code>print(drone.query_wifi_signal_noise_ratio())</code> before takeoff. What firmware and Wi-Fi signal do you get?</li>
+          <li>Add a second check: if the battery is between 20% and 40%, print a warning that flight time will be short, but still fly.</li>
+          <li>Write down the battery before and after this short flight. Roughly how many minutes of hovering would a full battery give?</li>
+        </ol>
+      </div>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="prev" href="tello-lab-module-1.html">Previous: Meet the Tello EDU &amp; connect to its hotspot</a><a rel="next" href="tello-lab-module-3.html">Next: Flight moves &amp; missions</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>

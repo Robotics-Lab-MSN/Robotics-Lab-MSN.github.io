@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  ISAAC SIM - LAB 1 (labs/isaac-sim-lab-1.html)
+
+  WHAT THIS PAGE IS:
+  The full text of Instructional Lab 1, copied onto the lab site.
+  Praj asked for the Isaac Sim labs he co-wrote to live here
+  (voice note, 2026-10-29).
+
+  WHERE THE CONTENT CAME FROM:
+  Source document: _labs/lab-01-isaac-sim/index.md in the GitHub repo
+  RoboX2020/Tatwik19.github.io (MIT license), converted to HTML on
+  2026-10-29. The original is also public at
+  https://tatwik19.github.io/labs/lab-01-isaac-sim/
+
+  HOW TO EDIT:
+  The lab text itself sits inside the <div class="prose"> below.
+  Everything outside that div (header, credits, styling hooks) is
+  ordinary site code with comments, same as index.html.
+
+  ONE EXTRA:
+  This page loads a small drawing library (Mermaid) from a public
+  CDN so the guide's diagrams render. If it ever fails, the diagram
+  just shows as plain text - nothing else on the page depends on it.
+  TELLO DRONE LAB - MODULE 7 (labs/tello-lab-module-7.html)
+
+  WHAT THIS PAGE IS:
+  Module 7 of the Tello Drone Lab course, copied onto the lab site
+  at Praj's ask (WhatsApp, 2026-12-03: "Add to lab website").
+
+  WHERE THE CONTENT CAME FROM:
+  modules/module-7.html in the public repo RoboX2020/tello-lab
+  (course by Prajval Arora and Sai Srinivas Tatwik Meesala),
+  live at https://tello.prajvalarora.com. Converted 2026-12-03.
+  Only link paths changed; the teaching text is identical.
+
+  HOW TO EDIT:
+  The module text sits inside the <div class="prose"> below.
+  Callout/code/exercise styles live in
+  assets/labs/tello-drone-lab/tello-lab.css.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 7: Camera &amp; AI vision - RAS Lab, ASU</title>
+  <meta name="description" content="Give the drone eyes. You will open the live video stream, then build two real followers
+          from the course codebase: one that tracks a brightly">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+  <!-- Tello-course-only styles (callouts, code blocks, exercise boxes). -->
+  <link rel="stylesheet" href="../assets/labs/tello-drone-lab/tello-lab.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+        
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the lab directory page. -->
+      <a class="back-link" href="../labs.html#tello">&larr; Back to the lab directory</a>
+
+      <!-- Title block: module number, title, facts, authors. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">Tello Drone Lab &middot; Module 7 of 8 &middot; Advanced</p>
+        <h1>Camera & AI vision</h1>
+        <p class="lab-meta">
+          Course: Tello Drone Lab &middot; Hardware: Ryze Tello EDU<br>
+          Authors: Prajval Arora and Sai Srinivas Tatwik Meesala<br>
+          Originally published at <a href="https://tello.prajvalarora.com">tello.prajvalarora.com</a>; source code at <a href="https://github.com/RoboX2020/tello-lab">github.com/RoboX2020/tello-lab</a>.
+        </p>
+        <p class="tello-meta"><span>~2 hours</span><span>OpenCV + MobileNet</span><span>1 drone, direct hotspot</span><span>Video needs hotspot mode</span></p>
+      </header>
+
+      <!-- The module guide itself, from the original course site. -->
+      <div class="prose">
+      <h2 id="objectives">What you will learn</h2>
+      <ul>
+        <li>How to receive the Tello's video stream in Python</li>
+        <li>The see-decide-move loop that every vision flyer is built on</li>
+        <li>Color tracking with HSV filtering, tuned live with trackbars</li>
+        <li>Person detection with a pre-trained MobileNet SSD neural network</li>
+        <li>Why smooth vision control uses the RC (joystick) channel instead of discrete moves</li>
+      </ul>
+
+      <h2 id="before">Before you start</h2>
+      <ul>
+        <li>Modules 1-3 complete; you are comfortable editing and running the flight scripts</li>
+        <li>One drone, and your computer connected to <em>its own hotspot</em> (Module 1 mode)</li>
+        <li>Packages: <code>pip install opencv-python numpy</code> (djitellopy already pulled these in, in Module 2)</li>
+      </ul>
+      <div class="callout note">
+        <span class="callout-title">Video is single-drone only</span>
+        The Tello only streams video on its own hotspot. On the shared swarm network from Modules
+        4-6 there is no video feed - so vision work means one drone, direct connection.
+      </div>
+
+      <h2 id="stream">Open the video stream</h2>
+      <p>
+        The stream is off until you ask for it. Three steps: <code>streamon</code>, a short wait, then
+        hand the stream address (<code>udp://@0.0.0.0:11111</code>) to OpenCV:
+      </p>
+      <div class="codeblock">
+        <div class="filename">stream_test.py</div>
+        <pre><code>import cv2
+import time
+from djitellopy import Tello
+
+drone = Tello()
+drone.connect()
+drone.streamon()
+time.sleep(2)   # give the drone a moment to start streaming
+
+cap = cv2.VideoCapture("udp://@0.0.0.0:11111", cv2.CAP_FFMPEG)
+
+# Warmup: the first h264 frames arrive corrupt until the stream settles.
+# Skip frames until a whole valid frame arrives (or 10 s pass).
+start = time.time()
+frame = None
+while time.time() - start &lt; 10:
+    ok, frame = cap.read()
+    if ok and frame is not None and frame.size &gt; 0:
+        break
+    time.sleep(0.1)
+
+if frame is None:
+    print("No video. Are you on the drone's own hotspot?")
+else:
+    print(f"Streaming: {frame.shape[1]}x{frame.shape[0]} pixels")
+    cv2.imshow("Tello camera - press q to quit", frame)
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            continue            # UDP drops frames sometimes; just skip them
+        cv2.imshow("Tello camera - press q to quit", frame)
+        if cv2.waitKey(1) &amp; 0xFF == ord('q'):
+            break
+
+cap.release()
+drone.streamoff()
+cv2.destroyAllWindows()</code></pre>
+      </div>
+      <div class="callout check">
+        <span class="callout-title">Checkpoint</span>
+        A window opens with the drone's live view. Two details in this script save every beginner
+        an hour: the warmup loop (first frames are corrupt, that is normal) and skipping
+        <code>not ok</code> frames (UDP drops packets, that is normal too).
+      </div>
+
+      <h2 id="loop">The see-decide-move loop</h2>
+      <figure>
+        <div class="figure-box">
+          <img src="../assets/labs/tello-drone-lab/figures/diagram-vision.svg" alt="Diagram of the vision control loop: camera to OpenCV to detection to a flight command, looping" width="640">
+        </div>
+        <figcaption>Every vision flyer in this module is this loop. Only the "detect" step changes.</figcaption>
+      </figure>
+      <p>Both projects steer with the same two rules:</p>
+      <ul>
+        <li><strong>Target left/right of the frame center?</strong> Yaw a small step toward it.</li>
+        <li><strong>Target too small/large?</strong> Its apparent size is a proxy for distance - move forward if too small, back if too large, hover when it is in the sweet spot.</li>
+      </ul>
+
+      <h2 id="color">Project 1: follow a color</h2>
+      <p>
+        <code>color_follow.py</code> (full file in the starter package) tracks a brightly colored object -
+        red by default. Instead of a neural network it uses <strong>HSV color filtering</strong>: convert
+        each frame from RGB to HSV, keep only pixels inside a hue range, and take the biggest blob.
+        It is fast (under a millisecond per frame) and needs no model files.
+      </p>
+      <p>The heart of the detector:</p>
+      <div class="codeblock without-name">
+        <pre><code># Red wraps around H=0/180 in the HSV wheel, so we keep two ranges and OR them.
+lower1, upper1 = np.array([0, 120, 70]),  np.array([10, 255, 255])
+lower2, upper2 = np.array([170, 120, 70]), np.array([180, 255, 255])
+
+hsv  = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+mask = cv2.inRange(hsv, lower1, upper1) | cv2.inRange(hsv, lower2, upper2)
+contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+biggest = max(contours, key=cv2.contourArea)   # biggest red blob = the target</code></pre>
+      </div>
+      <p>
+        And the steering: because detection runs many times per second, the script flies with the
+        <strong>RC channel</strong> (<code>fly.set_rc(...)</code>) - continuous joystick-style velocities, capped
+        small - instead of discrete <code>forward(20)</code> hops. That is what makes the following smooth
+        instead of jerky. An on-screen trackbar window lets you retune the HSV range live; hold up a
+        red object and drag the sliders until only it lights up in the mask.
+      </p>
+      <div class="codeblock without-name">
+        <pre><code>venv/bin/python color_follow.py    # or: python color_follow.py</code></pre>
+      </div>
+
+      <h2 id="human">Project 2: follow a person (AI vision)</h2>
+      <p>
+        <code>human_follow.py</code> (full file in the starter package) swaps the detector for a real
+        neural network: <strong>SSD MobileNet v2</strong> trained on the COCO dataset, running through
+        OpenCV's DNN module - no TensorFlow install needed.
+      </p>
+
+      <h3 id="get-model">Get the model files</h3>
+      <p>
+        The model is about 200 MB, so it is not in the starter ZIP. Download the official
+        TensorFlow model-zoo package and unpack it next to your scripts:
+      </p>
+      <div class="codeblock without-name">
+        <pre><code>curl -O http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v2_coco_2018_03_29.tar.gz
+tar -xzf ssd_mobilenet_v2_coco_2018_03_29.tar.gz</code></pre>
+      </div>
+      <p>
+        You need two files, both already laid out in the starter package's expected locations:
+        <code>ssd_mobilenet_v2_coco_2018_03_29/frozen_inference_graph.pb</code> (the network) from that
+        download, and <code>ssd_mobilenet_v2_coco_2018_03_29.pbtxt</code> (its config, included in the
+        starter package).
+      </p>
+
+      <p>The heart of the detector and the control logic:</p>
+      <div class="codeblock without-name">
+        <pre><code>net = cv2.dnn.readNetFromTensorflow(MODEL_PB, MODEL_PBTXT)
+PERSON_CLASS_ID = 1          # COCO class 1 is "person"
+
+blob = cv2.dnn.blobFromImage(frame, size=(300, 300), swapRB=True, crop=False)
+net.setInput(blob)
+detections = net.forward()   # each: [_, class_id, confidence, x1, y1, x2, y2]
+
+# Keep the most confident person detections, then pick the LARGEST box:
+# the closest person is usually the one you want to follow.
+
+# Steering (same two rules as the color follower):
+#   center_x of the box vs frame center  -&gt;  yaw left / right
+#   box width vs TARGET_WIDTH            -&gt;  forward / back / hover</code></pre>
+      </div>
+
+      <div class="codeblock without-name">
+        <pre><code>venv/bin/python human_follow.py    # press q in the video window to land and quit</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-title">Fly followers responsibly</span>
+        A following drone is making its own decisions many times per second. Fly in a large clear
+        room, keep the speed caps small (the scripts start at 20 cm steps / capped RC values), keep
+        a hand near the keyboard, and never test person-following with someone who has not agreed
+        to be followed by a drone.
+      </div>
+
+      <div class="your-turn" id="yourturn">
+        <h3>Your turn</h3>
+        <ol>
+          <li>Retune the color follower for a blue object using only the trackbars. Record the HSV range that works, then hard-code it as the new default.</li>
+          <li>Add vertical following to the color tracker: use the blob's height in the frame to command gentle up/down RC values.</li>
+          <li>COCO knows 80 objects. Change <code>PERSON_CLASS_ID</code> to follow something else (a sports ball is 32, a bottle is 39). What breaks, what still works?</li>
+          <li>Log every detection (timestamp, box size, command sent) to a CSV file during a 30-second follow, then plot it. How noisy is the steering?</li>
+          <li>Make the person follower land itself if it loses the target for more than 5 seconds.</li>
+        </ol>
+      </div>
+      </div>
+
+    </div>
+  <nav class="learn-nav section-inner" aria-label="Series navigation"><a rel="prev" href="tello-lab-module-6.html">Previous: Swarm coordination &amp; mission-pad search</a><a rel="next" href="tello-lab-module-8.html">Next: Advanced projects: swarm + AI vision</a></nav>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+  <!-- Same footer as the main page, minus the nav bar (a reading page
+       does not need it). -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p class="footer-line">Robotics Systems Instructional Lab (RAS Lab) - Arizona State University</p>
+      <p class="footer-line footer-small">Built with plain HTML, CSS and a sprinkle of JavaScript - <span id="year">2026</span></p>
+          <p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+          <p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+</div>
+  </footer>
+
+  <!-- The automatic footer year. -->
+  <script src="../js/main.js"></script>
+  <!-- Copy buttons on the Tello code blocks. -->
+  <script src="../assets/labs/tello-drone-lab/tello-lab.js"></script>
+</body>
+</html>
