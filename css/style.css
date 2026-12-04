@@ -718,6 +718,23 @@ body {
   margin: 1.5rem 0 0.4rem;
 }
 
+/* Labs page: night.css makes .section-inner>.section-photo a full-bleed
+   min(58vw,700px) banner (meant for the home page). On the labs page that
+   renders section photos enormous, so keep them in the text column and cap
+   their height; object-fit cover crops the overflow. */
+.labs-page .section-inner>.section-photo {
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: 50% 45%;
+  margin: 1.5rem 0 0.4rem;
+}
+@media (max-width: 700px) {
+  .labs-page .section-inner>.section-photo { max-height: 220px; }
+}
+
 .photo-caption {
   font-size: 0.85rem;
   color: var(--muted);
