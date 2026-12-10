@@ -78,7 +78,8 @@
           Course: RAS 455 &middot; Instructor: Dr. Sangram Redkar<br>
           Built by Kaushik Gunasekaren (work in progress).<br>
           Full source: <a href="https://github.com/kaushikgunasekaren/dynamixel-arm-teleop">github.com/kaushikgunasekaren/dynamixel-arm-teleop</a> &middot;
-          Live digital twin: <a href="https://kaushikgunasekaren.github.io/projects/dynamixel-arm/twin/">try it in your browser</a> &middot;
+          Live digital twin: <a href="../assets/labs/dynamixel-arm-teleop/twin/">try it on this site</a> &middot;
+          Kaushik's portfolio: <a href="https://kaushikgunasekaren.github.io">kaushikgunasekaren.github.io</a> &middot;
           Project card: <a href="../projects.html#dynamixel-arm-teleop">Projects page</a>
         </p>
       </header>
@@ -145,10 +146,15 @@ maximum), IDs 1-6 from base to tool.</p>
   <li><strong>Simulator mode:</strong> <code>python server.py --sim</code> runs the whole stack
       with no servos attached.</li>
   <li><strong>Static digital twin:</strong> a server-free build of the GUI with the kinematics
-      and control loop ported to JavaScript (tested against the Python version), hosted at
-      <a href="https://kaushikgunasekaren.github.io/projects/dynamixel-arm/twin/">kaushikgunasekaren.github.io/projects/dynamixel-arm/twin</a>.
-      It can't control a robot, but it shows the full interface.</li>
+      and control loop ported to JavaScript (tested against the Python version).
+      It can't control a robot, but it shows the full interface - mirrored from
+      <a href="https://kaushikgunasekaren.github.io">Kaushik's portfolio</a> onto this site
+      and embedded below (<a href="../assets/labs/dynamixel-arm-teleop/twin/">open it full screen</a>).</li>
 </ul>
+
+<iframe src="../assets/labs/dynamixel-arm-teleop/twin/" title="Interactive digital twin of the Dynamixel arm"
+        allow="bluetooth" style="width:100%;height:720px;border:1px solid #262b36;border-radius:10px;background:#0f1115;"></iframe>
+<p class="photo-caption">The digital twin running on this page: drag the gizmo on the tool tip, jog the joints, or type joint targets. Twin code by Kaushik Gunasekaren.</p>
 
 <img src="../assets/labs/dynamixel-arm-teleop/isaac-twin.png" alt="The arm model running in NVIDIA Isaac Sim next to the browser twin">
 <p class="photo-caption">The same arm model in NVIDIA Isaac Sim - the repo also covers training a policy in Isaac Lab and deploying it back to the arm.</p>
@@ -164,10 +170,13 @@ is the short version for driving the arm from your own laptop.</p>
 
 <h2 id="credits">Credits</h2>
 <p>The Dynamixel arm teleoperation project is designed and built by <strong>Kaushik
-Gunasekaren</strong> - a lab assistant in this lab - as his RAS 455 final project, taught by
+Gunasekaren</strong> (<a href="https://kaushikgunasekaren.github.io">portfolio</a>) - a lab
+assistant in this lab - as his RAS 455 final project, taught by
 Dr. Sangram Redkar. This guide paraphrases his repository documentation; the
 <a href="https://github.com/kaushikgunasekaren/dynamixel-arm-teleop">repository</a> is the
-source of truth. Also featured on this site's
+source of truth. The embedded digital twin above is mirrored from
+<a href="https://kaushikgunasekaren.github.io/projects/dynamixel-arm/twin/">his portfolio</a>,
+unmodified. Also featured on this site's
 <a href="../projects.html#dynamixel-arm-teleop">Projects page</a> and on the
 <a href="../people.html">People page</a>.</p>
       </div>
