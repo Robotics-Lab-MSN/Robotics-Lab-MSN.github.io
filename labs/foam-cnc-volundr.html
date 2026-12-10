@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  STUDENT BUILD GUIDE - VOLUNDR FOAM CNC (labs/foam-cnc-volundr.html)
+
+  WHAT THIS PAGE IS:
+  A build guide for Volundr, a hot-wire foam CNC machine with its own
+  slicer, built from scratch by a team of juniors as their RAS 455
+  course project (Fall 2026). Added at Praj's ask (voice note,
+  2026-12-10) after Aakash Kumar shared the project with Praj and
+  Dr. Redkar by email (2026-12-09).
+
+  WHERE THE CONTENT CAME FROM:
+  The team's public repo: https://github.com/iicaros/RAS455-Volundr
+  (firmware, host server, slicer, demo jobs) and the team photo the
+  students sent. This page paraphrases the repo's own docs and code
+  comments; the repo is the source of truth for anything that changes.
+
+  HOW TO EDIT:
+  The guide text sits inside the <div class="prose"> below. Page
+  assets live in assets/labs/foam-cnc-volundr/.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volundr: hot-wire foam CNC and slicer - RAS Lab, ASU</title>
+  <meta name="description" content="Build guide for Volundr, a hot-wire foam CNC machine and custom slicer built from scratch by a team of juniors for RAS 455 at ASU.">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the main directory page. -->
+      <a class="back-link" href="../labs.html#student-build-guides">&larr; Back to the lab directory</a>
+
+      <!-- The title block: what this is, who built it, where the code lives. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">RAS 455 - team project</p>
+        <h1>Volundr: a hot-wire foam CNC and its own slicer</h1>
+        <p class="lab-meta">
+          Course: RAS 455 (Fall 2026) &middot; Instructor: Dr. Sangram Redkar<br>
+          Built by Aakash Kumar, Preston Potts, Jared Chapman, Owen Callaway and Sakiya Mason.<br>
+          Full source: <a href="https://github.com/iicaros/RAS455-Volundr">github.com/iicaros/RAS455-Volundr</a> &middot;
+          Project card: <a href="../projects.html#volundr-foam-cnc">Projects page</a>
+        </p>
+      </header>
+
+      <img class="section-photo" src="../assets/labs/foam-cnc-volundr/volundr-team.jpg" alt="The Volundr team standing behind their foam CNC machine in the lab, the slicer open on a laptop and a small green foam part on the bench">
+      <p class="photo-caption">The Volundr team with their machine in the lab. On the laptop: the project's own slicer and control panel.</p>
+
+      <div class="prose">
+<h2 id="what-it-is">What it is</h2>
+<p>Volundr is a hot-wire foam cutter built from scratch, together with the software
+stack that runs it: machine firmware, a control server, a browser interface and a
+custom slicer. It turns a block of foam and an STL model into a finished part - the
+demo job cuts a chess pawn out of a 6-inch foam cube.</p>
+<p>Everything in the chain is the team's own work: the frame and motion hardware, the
+Arduino firmware, the serial protocol, the Flask host server, the three.js browser
+panel, and the slicer that plans the wire's path. No off-the-shelf CAM software.</p>
+
+<h2 id="the-machine">The machine</h2>
+<p>The machine works like a lathe for foam, with a hot wire instead of a cutting tool:</p>
+<ul>
+  <li><strong>The wire is horizontal</strong> (it lies along machine Y). Foam touching the
+      wire melts away, so the wire's position traces the part's outline.</li>
+  <li><strong>X</strong> moves the wire toward and away from the plate centre -
+      this sets the radius of the cut at each height.</li>
+  <li><strong>Z</strong> moves the wire up and down - this sets the height being cut.</li>
+  <li><strong>A</strong> is a turntable that spins the foam block about a vertical axis,
+      so successive passes cut the profile on every side.</li>
+</ul>
+<p>Motion runs on an <strong>Arduino Uno with a CNC Shield V3</strong>. X and Z home onto
+limit switches, soft limits keep a homed axis inside its travel, and every speed is
+capped from measurements on the real machine (X/Z stall above ~200 steps/s, a loaded
+turntable above ~60).</p>
+
+<h2 id="the-slicer">The slicer: how an STL becomes wire moves</h2>
+<p>The slicer (<code>host/slicer.py</code>) handles rotationally symmetric parts - anything
+you could describe as a radius that changes with height:</p>
+<ol>
+  <li>It reads the STL and reduces the outer surface to a profile <strong>R(h)</strong>: the
+      largest radius of the part at each height band, about the vertical axis through the
+      model's centre.</li>
+  <li>One pass puts the wire above the stock, traces <code>x = R(h)</code> down the profile
+      on the +X side - cutting away everything beyond it - exits sideways at the bottom and
+      returns around the outside.</li>
+  <li>The plate then turns <code>360/N</code> degrees and the next pass runs. After N passes,
+      each horizontal slice is an N-sided polygon around the true circle.</li>
+</ol>
+<p>To tell cutting moves from travel moves, the slicer tracks the remaining foam as one
+convex polygon per height level and clips it after every pass. Wire moves through foam run
+at cut speed; moves through air run at travel speed. The pawn demo runs 10 passes of
+36&deg; with a 0.03 in kerf, then a part-off cut - about 44 minutes with 6 operator pauses
+to remove offcuts.</p>
+
+<h2 id="the-software">The software stack</h2>
+<table>
+  <thead><tr><th>Piece</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>src/main.cpp</code></td><td>Arduino firmware: a small serial command language (jog, relative and absolute moves, homing, soft limits, a coordinated X+Z queue for smooth lines, hard stop). A jog must be re-sent within a timeout or the axis ramps down by itself, so a dropped browser can't run the machine away.</td></tr>
+    <tr><td><code>host/server.py</code></td><td>Flask + pyserial bridge between the browser panel and the Uno. Streams parsed G-code lines to the firmware, keeps machine state across resets and serves the UI at <code>http://127.0.0.1:5051</code>.</td></tr>
+    <tr><td><code>host/gcode.py</code></td><td>A small standard G-code dialect (inches, absolute; G0 travel, G1 cut with feed, A plate turns, M0 operator pauses, M2 end). The Arduino never sees G-code - the server translates it into firmware commands.</td></tr>
+    <tr><td><code>host/slicer.py</code></td><td>The slicer described above: STL in, G-code job out.</td></tr>
+    <tr><td><code>host/static/</code></td><td>The browser control panel and a three.js viewer for the model and toolpath.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="build-and-run">Build and run it</h2>
+<p>The firmware builds with PlatformIO (<code>env:uno</code>, Arduino framework). The host
+side needs only Python with Flask and pyserial:</p>
+<pre class="text"><code>git clone https://github.com/iicaros/RAS455-Volundr
+cd RAS455-Volundr/host
+pip install -r requirements.txt
+python server.py                 # auto-detects the Uno
+python server.py --port COM6     # or name the port
+# then open http://127.0.0.1:5051</code></pre>
+<p>The microstepping set on the driver jumpers must match <code>MICROSTEPS</code> in
+<code>src/main.cpp</code>, <code>host/server.py</code> and the web page - the board reports
+its setting and motion is refused if the two disagree.</p>
+
+<h2 id="try-the-demos">Try the demo jobs</h2>
+<p>The repo ships ready-made jobs in <code>host/jobs/</code>: the chess pawn
+(<code>Pawn.gcode</code>, from <code>Pawn.stl</code>), a demo octagon and a test cylinder,
+plus resume files that restart the pawn partway through. Loading one is the fastest way to
+see the full chain - slicer output, server streaming, firmware motion - working together.</p>
+
+<h2 id="credits">Credits</h2>
+<p>Volundr was designed and built by <strong>Aakash Kumar, Preston Potts, Jared Chapman,
+Owen Callaway and Sakiya Mason</strong> as a team project for RAS 455 (Fall 2026), taught by
+Dr. Sangram Redkar. This guide paraphrases the team's own repository documentation and code
+comments; the <a href="https://github.com/iicaros/RAS455-Volundr">repository</a> is the
+source of truth and the place to follow the project. Also featured on this site's
+<a href="../projects.html#volundr-foam-cnc">Projects page</a>.</p>
+      </div>
+    </div>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+<!--
+    THE FOOTER: the small print at the bottom of every page.
+    js/main.js writes the current year into the span with id="year".
+  -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p>Robotics Systems Instructional Lab - Arizona State University</p>
+      <p class="footer-small">School of Manufacturing Systems and Networks, Ira A. Fulton Schools of Engineering &middot; <span id="year">2026</span></p>
+<p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+<p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- The one JavaScript file: menu button and footer year. -->
+  <script src="../js/main.js"></script>
+</body>
+</html>

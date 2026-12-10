@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  STUDENT BUILD GUIDE - DYNAMIXEL ARM TELEOP (labs/dynamixel-arm-teleop.html)
+
+  WHAT THIS PAGE IS:
+  A build guide for Kaushik Gunasekaren's browser-controlled Dynamixel
+  robot arm, his RAS 455 final project (in progress). Added at Praj's
+  ask (voice note, 2026-12-10).
+
+  WHERE THE CONTENT CAME FROM:
+  The public repo https://github.com/kaushikgunasekaren/dynamixel-arm-teleop
+  (README, HOW_TO_USE.md, PRESENTATION.md, code and docs/presentation
+  images). This page paraphrases those docs; the repo is the source of
+  truth, and its TODO.md tracks what is done vs. still in progress.
+
+  HOW TO EDIT:
+  The guide text sits inside the <div class="prose"> below. Page
+  assets live in assets/labs/dynamixel-arm-teleop/.
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamixel arm teleoperation from the browser - RAS Lab, ASU</title>
+  <meta name="description" content="Build guide for a 6-servo Dynamixel robot arm teleoperated from a browser with live inverse kinematics, by Kaushik Gunasekaren for RAS 455 at ASU.">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the main directory page. -->
+      <a class="back-link" href="../labs.html#student-build-guides">&larr; Back to the lab directory</a>
+
+      <!-- The title block: what this is, who built it, where the code lives. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">RAS 455 - final project</p>
+        <h1>Browser teleoperation for a Dynamixel robot arm</h1>
+        <p class="lab-meta">
+          Course: RAS 455 &middot; Instructor: Dr. Sangram Redkar<br>
+          Built by Kaushik Gunasekaren (work in progress).<br>
+          Full source: <a href="https://github.com/kaushikgunasekaren/dynamixel-arm-teleop">github.com/kaushikgunasekaren/dynamixel-arm-teleop</a> &middot;
+          Live digital twin: <a href="https://kaushikgunasekaren.github.io/projects/dynamixel-arm/twin/">try it in your browser</a> &middot;
+          Project card: <a href="../projects.html#dynamixel-arm-teleop">Projects page</a>
+        </p>
+      </header>
+
+      <img class="section-photo" src="../assets/labs/dynamixel-arm-teleop/gui.png" alt="The arm's browser control panel: joint sliders, teleoperation controls and a 3D view of the arm with the tool-point gizmo">
+      <p class="photo-caption">The control panel: drag the gizmo on the tool tip and the arm follows, with inverse kinematics solved on every update.</p>
+
+      <div class="prose">
+<h2 id="what-it-is">What it is</h2>
+<p>A 6-servo robot arm (5 joints + a gripper) that you drive from a browser. Drag the end
+effector in a 3D view and the arm follows: the server solves inverse kinematics on every
+update and streams speed-limited joint targets to the servos. The panel also opens from a
+phone or another laptop on the same Wi-Fi.</p>
+<p>The robot model - joint axes, tool point and link meshes - is measured from the arm's
+own CAD, so the on-screen arm matches the real one. This is Kaushik's RAS 455 final
+project: it runs in simulation and on bench servos today, with assembly and calibration
+tracked in the repo's <a href="https://github.com/kaushikgunasekaren/dynamixel-arm-teleop/blob/main/TODO.md">TODO.md</a>.</p>
+
+<h2 id="hardware">Hardware</h2>
+<table>
+  <thead><tr><th>Part</th><th>Qty</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>Dynamixel XM430-W350-T</td><td>3</td><td>J1 base yaw, J2 shoulder, J3 elbow</td></tr>
+    <tr><td>Dynamixel XL-320</td><td>3</td><td>J4 forearm roll, J5 wrist pitch, gripper</td></tr>
+    <tr><td>ROBOTIS OpenRB-150</td><td>1</td><td>USB-to-servo bridge (runs the usb_to_dynamixel sketch)</td></tr>
+    <tr><td>12 V supply (~5 A)</td><td>1</td><td>Feeds the OpenRB VIN and the XM430s</td></tr>
+    <tr><td>Buck converter to 7.4 V</td><td>1</td><td>Powers the XL-320s - they must never see 12 V</td></tr>
+    <tr><td>XIAO ESP32-S3</td><td>1</td><td>Optional Bluetooth bridge to the laptop</td></tr>
+  </tbody>
+</table>
+<pre class="text"><code>laptop --USB--&gt; OpenRB-150 --TTL bus--&gt; XM430 ID1 -&gt; ID2 -&gt; ID3 --buck (12 to 7.4 V)--&gt; XL-320 ID4 -&gt; ID5 -&gt; ID6
+  +--Bluetooth--&gt; XIAO ESP32-S3 --UART--&gt; (bridge; the laptop over USB has priority)</code></pre>
+<p>Wiring notes from the build log: Dynamixel connectors are wired in parallel (chain in
+any order, the software finds each servo by ID); the OpenRB needs 12 V on VIN before it
+even appears over USB; and the XL-320 branch uses an adapter that takes only DATA and GND
+from the OpenRB, with VDD from the buck converter - set the buck to 7.4 V with a
+multimeter before connecting a servo. All servos run Protocol 2.0 at 1 Mbps (the XL-320's
+maximum), IDs 1-6 from base to tool.</p>
+
+<h2 id="software">How the software works</h2>
+<ul>
+  <li><strong>Teleoperation:</strong> left-drag a gizmo on the tool tip to move or rotate it.
+      If the exact pose is out of reach, the IK solver still puts the tool tip where you
+      dragged it and keeps the orientation as close as possible - the usual case for a
+      5-DOF arm.</li>
+  <li><strong>Motion safety:</strong> joint targets are clamped to limits and smoothed
+      server-side (<code>motion.py</code>): every joint ramps up, cruises at the speed limit
+      and brakes into its target, so moves start and stop without a jolt. Torque can't be
+      enabled while any joint is outside its configured limits. There is an E-STOP button
+      and the space bar.</li>
+  <li><strong>Mixed servo bus:</strong> XM430 and XL-320 have different control tables, so each
+      model group gets its own sync write - and sync writes are never answered, so no stray
+      status packets corrupt the next read.</li>
+  <li><strong>Access control:</strong> the Bluetooth bridge starts every connection locked
+      until the client sends its PIN; wireless LAN access asks other devices for a 6-digit
+      code.</li>
+  <li><strong>Live 3D view:</strong> the real CAD geometry (one mesh per link) at the measured
+      pose, plus a transparent copy of the arm at the target pose, with gripper controls.</li>
+</ul>
+
+<h2 id="try-it">Try it with no hardware</h2>
+<p>Two ways in, both from the repo:</p>
+<ul>
+  <li><strong>Simulator mode:</strong> <code>python server.py --sim</code> runs the whole stack
+      with no servos attached.</li>
+  <li><strong>Static digital twin:</strong> a server-free build of the GUI with the kinematics
+      and control loop ported to JavaScript (tested against the Python version), hosted at
+      <a href="https://kaushikgunasekaren.github.io/projects/dynamixel-arm/twin/">kaushikgunasekaren.github.io/projects/dynamixel-arm/twin</a>.
+      It can't control a robot, but it shows the full interface.</li>
+</ul>
+
+<img src="../assets/labs/dynamixel-arm-teleop/isaac-twin.png" alt="The arm model running in NVIDIA Isaac Sim next to the browser twin">
+<p class="photo-caption">The same arm model in NVIDIA Isaac Sim - the repo also covers training a policy in Isaac Lab and deploying it back to the arm.</p>
+
+<h2 id="run-the-real-arm">Run the real arm</h2>
+<p>The repo's <a href="https://github.com/kaushikgunasekaren/dynamixel-arm-teleop/blob/main/HOW_TO_USE.md">HOW_TO_USE.md</a>
+is a step-by-step from a box of parts to driving the arm: wiring and power, installing the
+software (<code>tools/setup.sh --dev</code>), setting servo IDs and baud rate, trying the GUI
+without hardware, bench-testing loose servos, assembly and calibration, running the real
+arm, phone access, and the Isaac Sim / Isaac Lab pipeline for training and deploying a
+policy. <a href="https://github.com/kaushikgunasekaren/dynamixel-arm-teleop/blob/main/PRESENTATION.md">PRESENTATION.md</a>
+is the short version for driving the arm from your own laptop.</p>
+
+<h2 id="credits">Credits</h2>
+<p>The Dynamixel arm teleoperation project is designed and built by <strong>Kaushik
+Gunasekaren</strong> - a lab assistant in this lab - as his RAS 455 final project, taught by
+Dr. Sangram Redkar. This guide paraphrases his repository documentation; the
+<a href="https://github.com/kaushikgunasekaren/dynamixel-arm-teleop">repository</a> is the
+source of truth. Also featured on this site's
+<a href="../projects.html#dynamixel-arm-teleop">Projects page</a> and on the
+<a href="../people.html">People page</a>.</p>
+      </div>
+    </div>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+<!--
+    THE FOOTER: the small print at the bottom of every page.
+    js/main.js writes the current year into the span with id="year".
+  -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"></a><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p>Robotics Systems Instructional Lab - Arizona State University</p>
+      <p class="footer-small">School of Manufacturing Systems and Networks, Ira A. Fulton Schools of Engineering &middot; <span id="year">2026</span></p>
+<p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+<p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- The one JavaScript file: menu button and footer year. -->
+  <script src="../js/main.js"></script>
+</body>
+</html>
