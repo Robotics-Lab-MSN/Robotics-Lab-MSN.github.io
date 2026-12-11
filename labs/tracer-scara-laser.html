@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!--
+======================================================================
+  STUDENT BUILD GUIDE - TRACER SCARA LASER ENGRAVER
+  (labs/tracer-scara-laser.html)
+
+  WHAT THIS PAGE IS:
+  A build guide for TRACER, a tabletop SCARA laser engraver with its
+  own browser-based Studio software, built by a five-student team as
+  their RAS 455 course project (Fall 2026). Added at Praj's ask
+  (voice note, 2026-12-10) after Landon Kuhman shared the team's
+  project folder (Drive) with the lab.
+
+  WHERE THE CONTENT CAME FROM:
+  The team's "TRACER Website Info" sheet, their project site
+  (https://lrkuhman.github.io/TRACER/) and their public repo
+  (https://github.com/lrkuhman/TRACER). The interactive Studio below
+  is mirrored unmodified from their site's Studio preview. The repo
+  and their site are the source of truth for anything that changes.
+
+  HOW TO EDIT:
+  The guide text sits inside the <div class="prose"> below. Page
+  assets live in assets/labs/tracer-scara-laser/ (the mirrored Studio
+  app is in the studio/ subfolder).
+======================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRACER: SCARA laser engraver with browser Studio - RAS Lab, ASU</title>
+  <meta name="description" content="Build guide for TRACER, a tabletop SCARA laser engraver with a browser-based Studio that turns PNG and SVG artwork into engravings, built by a student team for RAS 455 at ASU.">
+
+  <!-- The same paint as the rest of the site (one folder up). -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../assets/learning-library/library.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/night.css">
+</head>
+
+<body>
+<div class="university-strip"><div class="asu-identity"><a class="asu-logo-link" href="https://www.asu.edu" title="Arizona State University"><img src="../assets/shared/asu-logo-vertical.png" alt="Arizona State University" width="303" height="234"></a><a class="asu-unit-link" href="https://msn.engineering.asu.edu/" title="School of Manufacturing Systems and Networks at ASU"><span class="asu-unit-college">Ira A. Fulton Schools of Engineering</span><span class="asu-unit-school">School of Manufacturing Systems and Networks</span></a></div><button class="theme-toggle" type="button" aria-label="Switch color theme">Change theme</button></div>
+  <header class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="#top">
+
+ Robotics Systems Instructional Lab
+      </a>
+      <button id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false">
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#facilities">Facilities</a></li>
+          <li><a href="../courses.html">Courses</a></li>
+          <li><a href="../labs.html">Labs</a></li>
+          <li><a href="../learning-library.html">Learning Library</a></li>
+          <li><a href="../people.html">People</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../media.html">Media</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../alumni.html">Alumni</a></li>
+          <li><a class="nav-cta" href="../visit.html">Visit</a></li>
+        </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="section-inner">
+
+      <!-- Back to the main directory page. -->
+      <a class="back-link" href="../labs.html#student-build-guides">&larr; Back to the lab directory</a>
+
+      <!-- The title block: what this is, who built it, where the code lives. -->
+      <header class="lab-header">
+        <p class="section-eyebrow">RAS 455 - team project</p>
+        <h1>TRACER: a SCARA laser engraver you drive from a browser</h1>
+        <p class="lab-meta">
+          Course: RAS 455 (Fall 2026) &middot; Instructor: Dr. Sangram Redkar<br>
+          Built by Landon Kuhman, Jose Baldenegro, Ayaan Ahmad, Immanwelle (Mimi) Nadutey and Elijah Koiki.<br>
+          Full source: <a href="https://github.com/lrkuhman/TRACER">github.com/lrkuhman/TRACER</a> &middot;
+          Team's project site: <a href="https://lrkuhman.github.io/TRACER/">lrkuhman.github.io/TRACER</a> &middot;
+          TRACER Studio: <a href="../assets/labs/tracer-scara-laser/studio/">try it on this site</a> &middot;
+          Project card: <a href="../projects.html#tracer-scara-laser">Projects page</a>
+        </p>
+      </header>
+
+      <img class="section-photo" src="../assets/projects/tracer-team.jpg" alt="The TRACER team standing behind their laser engraver, a black-framed machine with an orange viewing enclosure, on a lab bench">
+      <p class="photo-caption">The TRACER team with their machine in the lab. The orange enclosure filters the laser's wavelength so the engraving stays visible and safe to watch.</p>
+
+      <div class="prose">
+<h2 id="what-it-is">What it is</h2>
+<p>TRACER is a tabletop laser engraver built around a SCARA arm: two rotating joints
+carry the laser across the workpiece, a vertical slide and a surface probe set the
+focus. The team adapted the arm from Dejan Nedelkovski's
+<a href="https://howtomechatronics.com/projects/scara-robot-how-to-build-your-own-arduino-based-robot/">How To Mechatronics SCARA robot</a>
+and designed everything that makes it an engraver themselves: the laser and probe
+bracket, the mounting base, the firmware configuration, and TRACER Studio, the
+browser software that turns artwork into engraving jobs. The work area is
+280 &times; 180 mm (about 11 &times; 7 in); the Studio layout view shades the parts
+of that area the arm can't reach.</p>
+<p>A BIGTREETECH SKR Mini E3 V2.0 controller running
+<a href="https://marlinfw.org/">Marlin</a> drives the motors and controls laser power,
+with a BIQU MicroProbe V2 for probing the surface.</p>
+
+<img src="../assets/labs/tracer-scara-laser/arm-preview.png" alt="CAD render of the TRACER arm: a vertical Z tower, the two rotary arm segments, and the laser head over the work area">
+<p class="photo-caption">The arm: a Z tower for focus, two rotary joints for the XY plane, and the laser head over the stock.</p>
+
+<h2 id="studio">TRACER Studio</h2>
+<p>Studio is the team's own editor, motion planner and machine panel, and it runs in
+a desktop browser (Chrome or Edge, which support Web Serial). You place artwork on a
+virtual sheet, watch the planned path in a 3D rehearsal, then run the job from the
+computer beside the machine over USB. The same Studio is embedded below, mirrored
+unmodified from the team's site - it can't control a robot here, but the full editor,
+the path preview and the 3D arm rehearsal all work
+(<a href="../assets/labs/tracer-scara-laser/studio/">open it full screen</a>, or try
+<a href="https://lrkuhman.github.io/TRACER/studio/">the original</a>).</p>
+
+<iframe src="../assets/labs/tracer-scara-laser/studio/" title="TRACER Studio: artwork placement and 3D toolpath preview"
+        style="width:100%;height:780px;border:1px solid #262b36;border-radius:10px;background:#101418;"></iframe>
+<p class="photo-caption">TRACER Studio running on this page. Try Preview &rarr; Play to rehearse the panther demo design. Studio by the TRACER team.</p>
+
+<h2 id="how-it-works">How a picture becomes an engraving</h2>
+<p>You choose the image size and the spacing between engraving lines. Studio samples
+a PNG one row at a time and offers three image modes:</p>
+<ul>
+  <li><strong>Grayscale</strong> maps brightness to 16 power levels, from beam off to
+      the object's selected power - black burns at full power, mid-gray at about half,
+      white is skipped.</li>
+  <li><strong>Threshold</strong> marks every pixel below a chosen brightness and leaves
+      lighter pixels clear.</li>
+  <li><strong>Dither</strong> uses the same cutoff but spreads each pixel's error to its
+      neighbors with Floyd&ndash;Steinberg weights, so the density of marks carries the
+      shading.</li>
+</ul>
+<p>Studio then joins neighboring samples of equal power into a stroke, skips white
+spans, and reverses direction on the next row to shorten travel. For SVG artwork it
+follows the path outlines directly, or fills closed shapes with parallel hatch lines
+(a hole in a letter stays clear). Power, speed, passes and line spacing are set per
+object, with cardboard and plywood presets as starting points for a material test.</p>
+<p>To put the beam at an XY point, the software works out the shoulder and elbow
+angles for it, accounting for the saved bed correction, the taught straight-arm pose
+and the elbow-to-tool distance. Every marking move leaves Studio as a G-code move
+with a position, speed and laser power; travel between strokes runs at zero marking
+power. The local app streams those moves to Marlin over USB at 115200 baud and tracks
+progress from the controller's acknowledgements.</p>
+
+<h2 id="setup">Setup and first run</h2>
+<ol>
+  <li>Download the <a href="https://lrkuhman.github.io/TRACER/downloads/tracer-studio.zip">Studio kit</a>
+      from the team's site and extract it. Install Python 3, then open
+      <code>TRACER Studio.cmd</code> in the studio folder on Windows, or run
+      <code>python3 studio/serve.py --open</code> on macOS or Linux.</li>
+  <li>Open <code>http://127.0.0.1:8765/</code> in desktop Chrome or Edge. Plug the
+      controller in with a USB data cable, choose <strong>Connect USB</strong> and pick
+      the board. Studio checks for the TRACER-1 firmware banner before it moves
+      anything.</li>
+  <li>With the laser module powered off, run <strong>Home</strong> and check the
+      end-stop switches in Diagnostics: Z must rise to its top switch before the two
+      arm joints home.</li>
+  <li>Secure flat scrap, enter the stock size and pick a probe point. Import the
+      artwork, preview its path in the 3D rehearsal, and run a beam-off dry run and
+      artwork frame to check the footprint.</li>
+  <li>For the real job: view through the enclosure or laser glasses, start extraction
+      if available, and supervise the machine for the whole run.</li>
+</ol>
+<p>The team's <a href="https://lrkuhman.github.io/TRACER/setup.html">setup page</a>
+covers commissioning a replacement board, the firmware image and Marlin source, and
+what to check if Studio won't connect. Their
+<a href="https://lrkuhman.github.io/TRACER/guide.html#calibration">five-cross calibration guide</a>
+measures the work area (scale, squareness, alignment with the machine front), reviews
+a correction and verifies it on fresh stock.</p>
+
+<img src="../assets/labs/tracer-scara-laser/bracket.png" alt="CAD render of the team's laser and probe bracket that mounts to the SCARA arm's wrist">
+<p class="photo-caption">The team's laser and probe bracket - one of the TRACER-specific parts they designed for the conversion.</p>
+
+<h2 id="cad-and-files">CAD, firmware and downloads</h2>
+<ul>
+  <li><strong>Original arm:</strong> mechanical assembly and printable parts from the
+      designer's <a href="https://cults3d.com/en/3d-model/various/scara-robot-arm">Cults3D listing</a>
+      (Dejan Nedelkovski / How To Mechatronics).</li>
+  <li><strong>TRACER conversion CAD:</strong> laser and probe bracket, mounting base and
+      nameplate as editable Fusion documents plus 3MF print exports, in the repo's
+      <a href="https://github.com/lrkuhman/TRACER/tree/main/cad">cad/</a> folder and the
+      team's <a href="https://lrkuhman.github.io/TRACER/files.html">CAD &amp; files page</a>.</li>
+  <li><strong>Firmware:</strong> the matched TRACER-1 board image and the corresponding
+      Marlin source (board configuration and custom motion commands), paired for the
+      SKR Mini E3 V2.0.</li>
+  <li><strong>Software:</strong> Studio, the joint jog utility (Python/Tk + pyserial),
+      the panther and wordmark artwork, and the calibration drawings used during
+      development - all in the <a href="https://github.com/lrkuhman/TRACER">repository</a>.</li>
+</ul>
+
+<h2 id="credits">Credits</h2>
+<p>TRACER is designed and built by <strong>Landon Kuhman, Jose Baldenegro, Ayaan
+Ahmad, Immanwelle (Mimi) Nadutey and Elijah Koiki</strong> as their RAS 455 course
+project (Fall 2026), taught by Dr. Sangram Redkar. The original SCARA arm design is
+by Dejan Nedelkovski / How To Mechatronics; Studio uses Three.js for the arm preview,
+Lucide for icons and Noto Sans outlines for lettering, and the controller runs Marlin
+- their notices ship with the downloads. This guide paraphrases the team's
+documentation; their <a href="https://lrkuhman.github.io/TRACER/">project site</a> and
+<a href="https://github.com/lrkuhman/TRACER">repository</a> are the source of truth,
+and the Studio embedded above is mirrored unmodified from
+<a href="https://lrkuhman.github.io/TRACER/studio/">their Studio preview</a>. Also
+featured on this site's <a href="../projects.html#tracer-scara-laser">Projects page</a>.</p>
+      </div>
+    </div>
+</main>
+  <script src="../js/section-nav.js"></script>
+
+
+<!--
+    THE FOOTER: the small print at the bottom of every page.
+    js/main.js writes the current year into the span with id="year".
+  -->
+  <footer class="footer">
+    <div class="footer-inner"><div class="asu-footer-brand"><a href="https://engineering.asu.edu/" title="Ira A. Fulton Schools of Engineering at ASU"><img src="../assets/shared/asu-fulton-endorsed-white.png" alt="Ira A. Fulton Schools of Engineering, Arizona State University" width="900" height="298"><p>Robotics Systems Instructional Lab &middot; School of Manufacturing Systems and Networks &middot; <a href="https://msn.engineering.asu.edu/">msn.engineering.asu.edu</a> &middot; <a href="https://www.asu.edu">asu.edu</a></p></div>
+      <p>Robotics Systems Instructional Lab - Arizona State University</p>
+      <p class="footer-small">School of Manufacturing Systems and Networks, Ira A. Fulton Schools of Engineering &middot; <span id="year">2026</span></p>
+<p class="footer-small">&copy; 2026 Robotics Systems Instructional Lab</p>
+<p class="footer-small">Company and organization logos on this site are the property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- The one JavaScript file: menu button and footer year. -->
+  <script src="../js/main.js"></script>
+</body>
+</html>
