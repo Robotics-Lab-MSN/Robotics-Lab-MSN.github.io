@@ -89,13 +89,14 @@
         </p>
       </header>
 
-      <!-- Demo video at the top, per the team's ask (Landon Kuhman, 2026-12-10):
-           hosted on the team's own Drive share and played through Drive's player. -->
-      <iframe src="https://drive.google.com/file/d/1at7LuaRA76DrfEqSwErXv2PeX7OiytRq/preview"
-              title="Video of the TRACER machine running an engraving job"
-              allow="autoplay; fullscreen" allowfullscreen
-              style="width:100%;aspect-ratio:16/9;border:1px solid #262b36;border-radius:10px;background:#0f1115;"></iframe>
-      <p class="photo-caption">TRACER at work. Video by the TRACER team, played from their own Drive share.</p>
+      <!-- Demo video at the top, per the team's ask (Landon Kuhman, 2026-12-10).
+           Web-compressed from the team's original (Drive share), self-hosted so it
+           can loop inline; muted autoplay is what browsers allow without a tap. -->
+      <video src="../assets/labs/tracer-scara-laser/tracer-demo.mp4"
+             poster="../assets/labs/tracer-scara-laser/tracer-demo-poster.jpg"
+             controls loop muted autoplay playsinline preload="metadata"
+             style="width:100%;border:1px solid #262b36;border-radius:10px;background:#0f1115;"></video>
+      <p class="photo-caption">TRACER at work in the lab. Video by the TRACER team.</p>
 
       <div class="prose">
 <h2 id="what-it-is">What it is</h2>
