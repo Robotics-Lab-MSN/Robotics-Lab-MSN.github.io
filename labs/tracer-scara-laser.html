@@ -90,7 +90,7 @@
       </header>
 
       <img class="section-photo" src="../assets/projects/tracer-team.jpg" alt="The TRACER team standing behind their laser engraver, a black-framed machine with an orange viewing enclosure, on a lab bench">
-      <p class="photo-caption">The TRACER team with their machine in the lab. The orange enclosure filters the laser's wavelength so the engraving stays visible and safe to watch.</p>
+      <p class="photo-caption">The TRACER team with their machine in the lab, inside its orange viewing enclosure.</p>
 
       <div class="prose">
 <h2 id="what-it-is">What it is</h2>
@@ -149,31 +149,26 @@ with a position, speed and laser power; travel between strokes runs at zero mark
 power. The local app streams those moves to Marlin over USB at 115200 baud and tracks
 progress from the controller's acknowledgements.</p>
 
-<h2 id="setup">Setup and first run</h2>
+<h2 id="setup">Software setup</h2>
+<p>Getting Studio running on a computer needs no laser at all:</p>
 <ol>
   <li>Download the <a href="https://lrkuhman.github.io/TRACER/downloads/tracer-studio.zip">Studio kit</a>
       from the team's site and extract it. Install Python 3, then open
       <code>TRACER Studio.cmd</code> in the studio folder on Windows, or run
       <code>python3 studio/serve.py --open</code> on macOS or Linux.</li>
-  <li>Open <code>http://127.0.0.1:8765/</code> in desktop Chrome or Edge. Plug the
-      controller in with a USB data cable, choose <strong>Connect USB</strong> and pick
-      the board. Studio checks for the TRACER-1 firmware banner before it moves
-      anything.</li>
-  <li>With the laser module powered off, run <strong>Home</strong> and check the
-      end-stop switches in Diagnostics: Z must rise to its top switch before the two
-      arm joints home.</li>
-  <li>Secure flat scrap, enter the stock size and pick a probe point. Import the
-      artwork, preview its path in the 3D rehearsal, and run a beam-off dry run and
-      artwork frame to check the footprint.</li>
-  <li>For the real job: view through the enclosure or laser glasses, start extraction
-      if available, and supervise the machine for the whole run.</li>
+  <li>Open <code>http://127.0.0.1:8765/</code> in desktop Chrome or Edge. You can
+      prepare artwork, preview paths and rehearse jobs in 3D here, the same as in
+      the embedded copy above.</li>
 </ol>
-<p>The team's <a href="https://lrkuhman.github.io/TRACER/setup.html">setup page</a>
-covers commissioning a replacement board, the firmware image and Marlin source, and
-what to check if Studio won't connect. Their
-<a href="https://lrkuhman.github.io/TRACER/guide.html#calibration">five-cross calibration guide</a>
-measures the work area (scale, squareness, alignment with the machine front), reviews
-a correction and verifies it on fresh stock.</p>
+<p>This guide does not document an operating procedure for the physical machine.
+Homing, probing, dry runs and powered engraving are for trained users following
+the lab's approved laser-safety procedure after staff review. The team's
+<a href="https://lrkuhman.github.io/TRACER/setup.html">setup page</a> covers the
+technical details those users need - commissioning a replacement board, the
+firmware image and Marlin source, and what to check if Studio won't connect - and
+their <a href="https://lrkuhman.github.io/TRACER/guide.html#calibration">five-cross
+calibration guide</a> measures the work area (scale, squareness, alignment with the
+machine front), reviews a correction and verifies it on fresh stock.</p>
 
 <img src="../assets/labs/tracer-scara-laser/bracket.png" alt="CAD render of the team's laser and probe bracket that mounts to the SCARA arm's wrist">
 <p class="photo-caption">The team's laser and probe bracket - one of the TRACER-specific parts they designed for the conversion.</p>
